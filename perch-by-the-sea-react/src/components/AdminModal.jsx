@@ -158,7 +158,7 @@ export default function AdminModal({
 
             {loginError && (
               <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
-                Invalid credentials. (Default: admin / perch2026)
+                Invalid username or password.
               </div>
             )}
 
@@ -169,10 +169,6 @@ export default function AdminModal({
               <LogIn className="w-4 h-4" /> Sign In to Portal
             </button>
           </form>
-
-          <div className="p-3 rounded-xl bg-sand-100 text-[11px] text-charcoal-muted text-center border border-sand-200">
-            Demo Credentials: <strong className="text-teal">admin</strong> / <strong className="text-teal">perch2026</strong>
-          </div>
         </div>
       </div>
     );
