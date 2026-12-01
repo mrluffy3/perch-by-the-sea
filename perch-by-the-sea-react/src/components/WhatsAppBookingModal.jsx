@@ -81,9 +81,9 @@ Please confirm availability and share bank / UPI booking details. Thank you!`;
 
   return (
     <div className="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sand-300 my-6">
+      <div className="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl border border-sand-300 my-auto">
         {/* Modal Header */}
-        <div className="bg-teal text-white p-5 sm:p-6 flex items-center justify-between">
+        <div className="bg-teal text-white p-5 sm:p-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
               <MessageCircle className="w-5 h-5 text-emerald-300" />
@@ -104,7 +104,7 @@ Please confirm availability and share bank / UPI booking details. Thank you!`;
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 sm:p-6 space-y-5 text-charcoal max-h-[75vh] overflow-y-auto">
+        <div className="p-5 sm:p-6 space-y-5 text-charcoal flex-1 overflow-y-auto">
           {/* Room & Dates Summary */}
           <div className="p-4 rounded-2xl bg-sand-100 border border-sand-300 space-y-1.5">
             <div className="flex items-center justify-between">

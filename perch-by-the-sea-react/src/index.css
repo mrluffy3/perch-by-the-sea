@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
 body {
   background-color: #FAF7F2;
   color: #2C2C2C;

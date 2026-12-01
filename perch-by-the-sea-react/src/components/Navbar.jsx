@@ -10,7 +10,7 @@ export default function Navbar({ siteStore, searchState, onOpenAdmin, onLogoutAd
       {/* Host Admin Status Bar */}
       {searchState.isAdminLoggedIn && (
         <div className="bg-charcoal text-sand-100 text-xs py-2.5 px-4 border-b border-white/10 z-50 sticky top-0 transition-all shadow-md">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span className="font-medium tracking-wide">Host Admin Portal Active</span>

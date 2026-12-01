@@ -1,7 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Lightbox({ photo, currentIndex, totalCount, onClose, onPrev, onNext }) {
+  const touchStartX = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -19,8 +21,27 @@ export default function Lightbox({ photo, currentIndex, totalCount, onClose, onP
 
   if (!photo) return null;
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) onNext();
+      else onPrev();
+    }
+    touchStartX.current = null;
+  };
+
   return (
-    <div className="fixed inset-0 z-50 modal-backdrop flex flex-col justify-between p-3 sm:p-6 transition-all animate-in fade-in duration-200">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="fixed inset-0 z-50 modal-backdrop flex flex-col justify-between p-3 sm:p-6 transition-all animate-in fade-in duration-200 touch-pan-y"
+    >
       {/* Top Bar */}
       <div className="flex items-center justify-between text-white py-2 px-2 z-10">
         <div className="max-w-[70%] truncate">

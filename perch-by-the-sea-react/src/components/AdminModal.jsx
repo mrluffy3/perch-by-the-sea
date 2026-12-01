@@ -177,30 +177,30 @@ export default function AdminModal({
   // If Logged In, show Full Dashboard Modal
   return (
     <div className="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-sand-300 my-auto overflow-hidden">
+      <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[95dvh] sm:max-h-[92vh] flex flex-col shadow-2xl border border-sand-300 my-auto overflow-hidden">
         {/* Top Header */}
-        <div className="bg-charcoal text-white p-4 sm:p-6 flex items-center justify-between border-b border-white/10 shrink-0">
-          <div className="flex items-center gap-3">
+        <div className="bg-charcoal text-white p-4 sm:p-6 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-2xl bg-teal text-white flex items-center justify-center shadow-md shrink-0">
               <SlidersHorizontal className="w-5 h-5" />
             </div>
-            <div>
-              <h3 className="font-serif text-lg sm:text-2xl font-bold">Perch by the Sea — Host Portal</h3>
-              <p className="text-xs text-sand-300">Live Customization & Real Photos (Property ID: 63999257)</p>
+            <div className="min-w-0">
+              <h3 className="font-serif text-base sm:text-2xl font-bold truncate">Perch by the Sea — Host Portal</h3>
+              <p className="text-[11px] sm:text-xs text-sand-300 truncate">Live Customization & Real Photos (ID: 63999257)</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onLogout}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-sand-200 transition-colors"
+              className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-sand-200 transition-colors min-h-[40px]"
             >
               Log Out
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
               aria-label="Close"
             >
               <X className="w-5 h-5" />

@@ -3,7 +3,7 @@ import { Calendar, Users, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function Hero({ siteStore, searchState, onSearchChange, onSearchSubmit }) {
   return (
-    <section className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-teal-900 text-white">
+    <section className="relative min-h-[85vh] sm:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-teal-900 text-white">
       {/* Background Image with Gradient Overlays */}
       <div className="absolute inset-0 z-0">
         <img
@@ -19,7 +19,7 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
       </div>
 
       {/* Hero Narrative Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-8 my-auto text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-24 pb-6 sm:pb-8 my-auto text-center">
         {/* Verified Rating Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-sand-100 text-xs sm:text-sm font-medium mb-6 shadow-sm">
           <span className="flex text-amber-300 text-xs">★★★★★</span>
@@ -28,7 +28,7 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
         </div>
 
         {/* Main Headline */}
-        <h1 className="font-serif text-3xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-sand-50 max-w-4xl mx-auto leading-[1.12]">
+        <h1 className="font-serif text-2xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-sand-50 max-w-4xl mx-auto leading-[1.12]">
           Wake up to the rhythm of the Arabian Sea
         </h1>
 
@@ -53,7 +53,7 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
                 name="checkin"
                 value={searchState.checkin}
                 onChange={onSearchChange}
-                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
+                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
                 required
               />
             </div>
@@ -69,7 +69,7 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
                 name="checkout"
                 value={searchState.checkout}
                 onChange={onSearchChange}
-                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
+                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
                 required
               />
             </div>
@@ -84,7 +84,7 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
                 name="guests"
                 value={searchState.guests}
                 onChange={onSearchChange}
-                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
+                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
               >
                 <option value="1">1 Guest</option>
                 <option value="2">2 Guests (Double)</option>
