@@ -1,0 +1,3679 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perch by the Sea | Official Beachfront Homestay & B&B in Adikadalayi, Kannur</title>
+  <meta name="description" content="Intimate beachfront homestay & authentic Malabar bed-and-breakfast in Adikadalayi, Kannur, Kerala. Rated 9.6/10 Exceptional with direct beach access, sea-breeze verandahs, and genuine Malabar hospitality.">
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: {
+              50: '#FDFCF9',
+              100: '#FAF7F2',
+              200: '#F4EFE6',
+              300: '#E7DDD0',
+              400: '#D5C5B0',
+            },
+            teal: {
+              DEFAULT: '#1B4D5C',
+              50: '#F0F7F9',
+              100: '#D9ECF0',
+              200: '#B5DC0',
+              600: '#1B4D5C',
+              700: '#153E4A',
+              800: '#0F2E37',
+              900: '#0A1F25',
+            },
+            laterite: {
+              DEFAULT: '#C86D51',
+              50: '#FAF1ED',
+              100: '#F5E2DA',
+              500: '#C86D51',
+              600: '#B3583D',
+              700: '#96452D',
+            },
+            charcoal: {
+              DEFAULT: '#2C2C2C',
+              muted: '#5A5A5A',
+              light: '#808080',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C2C2C;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9ECF0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1B4D5C;
+    }
+
+    /* Glassmorphic backdrop blur */
+    .glass-nav {
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Modal Backdrop Blur */
+    .modal-backdrop {
+      background-color: rgba(10, 31, 37, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Calendar booked cell strikethrough */
+    .date-booked {
+      background-color: #F3F4F6 !important;
+      color: #9CA3AF !important;
+      text-decoration: line-through;
+      cursor: not-allowed !important;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Lightbox animations */
+    .lightbox-fade-enter {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    .lightbox-fade-enter-active {
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+
+    /* Subtle badge pulse */
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F2] text-[#2C2C2C] font-sans antialiased selection:bg-teal selection:text-white relative">
+
+  <!-- ================= HOST ADMIN STATUS BAR ================= -->
+  <div id="admin-top-bar" class="hidden bg-charcoal text-sand-100 text-xs py-2.5 px-4 border-b border-white/10 z-50 sticky top-0 transition-all shadow-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium tracking-wide">Host Admin Portal Active</span>
+        <span class="hidden sm:inline text-sand-300">| Perch by the Sea (ID: 63999257)</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="bar-open-admin-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-teal hover:bg-teal-700 text-white font-semibold transition-colors flex items-center gap-1.5 shadow-sm text-xs">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Dashboard & Photo Manager
+        </button>
+        <button id="bar-admin-logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sand-200 hover:text-white transition-colors flex items-center gap-1 text-xs">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY MAIN NAVIGATION ================= -->
+  <header id="main-nav" class="sticky top-0 z-40 glass-nav border-b border-sand-300/70 transition-all duration-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Identity -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-teal text-white flex items-center justify-center shadow-md group-hover:bg-laterite transition-colors">
+            <i data-lucide="waves" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-teal group-hover:text-laterite transition-colors" id="nav-brand-title">Perch by the Sea</span>
+            <span class="block text-[11px] uppercase tracking-widest text-charcoal-muted font-medium">Adikadalayi Beach, Kannur</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal">
+          <a href="#story" class="hover:text-laterite transition-colors py-1">The Stay</a>
+          <a href="#rooms" class="hover:text-laterite transition-colors py-1">Rooms & Rates</a>
+          <a href="#gallery" class="hover:text-laterite transition-colors py-1">Photo Gallery</a>
+          <a href="#reviews" class="hover:text-laterite transition-colors py-1">Reviews</a>
+          <a href="#breakfast" class="hover:text-laterite transition-colors py-1">Malabar B&B</a>
+          <a href="#kannur" class="hover:text-laterite transition-colors py-1">Kannur Guide</a>
+          <a href="#location" class="hover:text-laterite transition-colors py-1">Location</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-3">
+          <!-- WhatsApp Contact Button -->
+          <a id="nav-whatsapp-link" href="https://wa.me/919495012345" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all shadow-sm hover:shadow whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse-dot"></span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-charcoal hover:bg-sand-200 transition-colors focus:outline-none" aria-label="Toggle Navigation Menu">
+            <i data-lucide="menu" id="hamburger-icon" class="w-6 h-6"></i>
+            <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-sand-300 bg-sand-100 px-6 pt-3 pb-6 space-y-3.5 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-charcoal pt-2">
+        <a href="#story" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors">The Stay</a>
+        <a href="#rooms" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors">Rooms & Rates</a>
+        <a href="#gallery" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors">Photo Gallery</a>
+        <a href="#reviews" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors">Guest Reviews</a>
+        <a href="#breakfast" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors">Malabar B&B</a>
+        <a href="#kannur" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors">Kannur Guide</a>
+        <a href="#location" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-sand-200 transition-colors col-span-2">Location</a>
+      </div>
+      <div class="pt-3 border-t border-sand-200">
+        <a id="mobile-drawer-whatsapp" href="https://wa.me/919495012345" target="_blank" class="w-full text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 text-sm shadow">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Chat Directly on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-teal-900 text-white">
+    <!-- Atmospheric Background Image with Gradient Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        id="hero-bg-img"
+        src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847291.jpg?k=6961f14bd723bdaeaa2b429a19d7ff6794c9ae633c015a87be5a18fb95dc3cb7&o=" 
+        alt="Perch by the Sea - Intimate Beachfront Homestay in Adikadalayi, Kannur"
+        class="w-full h-full object-cover object-center scale-105 transform motion-safe:animate-pulse-subtle transition-all duration-700"
+        onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80'"
+      >
+      <!-- Multi-layer gradient overlays for text readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-950/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-teal-950/80 via-transparent to-teal-950/40"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-8 my-auto text-center">
+      
+      <!-- Verified Rating Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-sand-100 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+        <span class="flex text-amber-300 text-xs">★★★★★</span>
+        <span class="font-semibold text-white">9.6 / 10 Exceptional</span>
+        <span class="hidden sm:inline text-sand-300">• Verified Beachfront Homestay in Kannur</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 id="hero-headline-text" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-sand-50 max-w-4xl mx-auto leading-[1.12]">
+        Wake up to the rhythm of the Arabian Sea
+      </h1>
+
+      <!-- Subtitle -->
+      <p id="hero-subtitle-text" class="mt-5 text-base sm:text-xl text-sand-200 font-light max-w-2xl mx-auto leading-relaxed">
+        An intimate beachfront homestay & authentic Malabar bed-and-breakfast in Adikadalayi, Kannur. Step directly from your verandah onto serene golden sands.
+      </p>
+
+    </div>
+
+    <!-- Floating Live Availability Search Bar -->
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
+      <div class="bg-white/95 backdrop-blur-lg rounded-3xl p-5 sm:p-7 shadow-2xl border border-white/40 text-charcoal">
+        <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          
+          <!-- Check-in Date -->
+          <div>
+            <label for="search-checkin" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal"></i> Check-in Date
+            </label>
+            <input 
+              type="date" 
+              id="search-checkin" 
+              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer"
+              required
+            >
+          </div>
+
+          <!-- Check-out Date -->
+          <div>
+            <label for="search-checkout" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal"></i> Check-out Date
+            </label>
+            <input 
+              type="date" 
+              id="search-checkout" 
+              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer"
+              required
+            >
+          </div>
+
+          <!-- Guests Count -->
+          <div>
+            <label for="search-guests" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-teal"></i> Guests
+            </label>
+            <select 
+              id="search-guests" 
+              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer"
+            >
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests (Double)</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4+ Guests / Family</option>
+            </select>
+          </div>
+
+          <!-- Search CTA Button -->
+          <div>
+            <button 
+              type="submit" 
+              class="w-full py-3.5 px-6 rounded-xl bg-teal hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-lg hover:shadow-teal-900/30 transition-all flex items-center justify-center gap-2 group"
+            >
+              <span>Check Availability</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Live Ticker Bar Below Inputs -->
+        <div id="search-ticker" class="mt-4 pt-3.5 border-t border-sand-200 flex flex-wrap items-center justify-between text-xs text-charcoal-muted gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-teal animate-ping"></span>
+            <span id="nights-indicator" class="font-bold text-teal text-sm">2 Nights selected • Live Tariffs in INR (₹)</span>
+          </div>
+          <div class="flex items-center gap-4 text-[11px] sm:text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Direct Beachfront</span>
+            <span class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Free Kerala Breakfast</span>
+            <span class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Best Price Guarantee</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE HOMESTAY STORY ================= -->
+  <section id="story" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      
+      <!-- Visual Collage -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+          <img 
+            id="story-main-img"
+            src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847282.jpg?k=09b400ab8eca7b8401bb841a323bf7a9cd92b806f68253f831b7ef802d6f87bb&o=" 
+            alt="Perch by the Sea Verandah Sit-out facing Adikadalayi Beach"
+            class="w-full h-[420px] object-cover hover:scale-105 transition-transform duration-700"
+            onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80'"
+          >
+          <div class="absolute bottom-4 left-4 bg-teal/90 backdrop-blur-md text-white text-xs px-3.5 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i> Adikadalayi Beachfront, Kannur
+          </div>
+        </div>
+
+        <!-- Overlapping Accent Photo Card -->
+        <div class="hidden sm:block absolute -bottom-8 -right-6 z-20 w-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform">
+          <img 
+            src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/521961487.jpg?k=40e3b552bf97e4512b7a1693ce6448c99147fd08033b80732d48d8eb71fc4606&o=" 
+            alt="Kannur Sunset Beach View"
+            class="w-full h-36 object-cover"
+            onerror="this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80'"
+          >
+          <div class="p-2.5 bg-white text-center">
+            <p class="text-[11px] font-bold text-teal">0m to Shoreline</p>
+            <p class="text-[10px] text-charcoal-muted">Private beach gate access</p>
+          </div>
+        </div>
+
+        <!-- Background Decorative Glow -->
+        <div class="absolute -top-6 -left-6 w-64 h-64 bg-teal-100 rounded-full filter blur-3xl -z-10 opacity-60"></div>
+      </div>
+
+      <!-- Story Narrative -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-laterite">Authentic Malabar Hospitality</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight mt-2 leading-[1.2]">
+            Where time slows down to the ocean tide
+          </h2>
+        </div>
+
+        <p class="text-charcoal-muted text-base sm:text-lg leading-relaxed">
+          Tucked away along the quiet coastal stretch of <strong class="text-teal font-semibold">Adikadalayi Beach</strong> in Kannur, <strong class="text-charcoal">Perch by the Sea</strong> is an intimate, family-run beachfront homestay designed for travelers seeking genuine tranquility and warm North Kerala culture.
+        </p>
+
+        <p class="text-charcoal-muted text-sm sm:text-base leading-relaxed">
+          Step straight from your bedroom verandah onto the golden sands. Here, your mornings begin with the gentle roar of Arabian Sea waves and the fragrance of freshly steamed Malabar Appam. Evenings unfold into breathtaking fiery sunsets as local wooden fishing boats sail across the horizon.
+        </p>
+
+        <!-- 4 Homestay Highlights -->
+        <div class="grid grid-cols-2 gap-4 pt-3">
+          <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm space-y-1.5 hover:border-teal transition-colors">
+            <div class="w-8 h-8 rounded-xl bg-teal-50 text-teal flex items-center justify-center">
+              <i data-lucide="footprints" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-bold text-sm text-charcoal">Direct Beachfront</h4>
+            <p class="text-xs text-charcoal-muted">Private gate opening directly onto Adikadalayi Beach sands.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm space-y-1.5 hover:border-teal transition-colors">
+            <div class="w-8 h-8 rounded-xl bg-laterite-50 text-laterite flex items-center justify-center">
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-bold text-sm text-charcoal">Kerala B&B Breakfast</h4>
+            <p class="text-xs text-charcoal-muted">Complimentary homemade Appam, Stew, Puttu & fresh fruits.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm space-y-1.5 hover:border-teal transition-colors">
+            <div class="w-8 h-8 rounded-xl bg-teal-50 text-teal flex items-center justify-center">
+              <i data-lucide="sun-medium" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-bold text-sm text-charcoal">Panoramic Verandahs</h4>
+            <p class="text-xs text-charcoal-muted">Relax on cane chairs overlooking the Arabian Sea sunsets.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm space-y-1.5 hover:border-teal transition-colors">
+            <div class="w-8 h-8 rounded-xl bg-laterite-50 text-laterite flex items-center justify-center">
+              <i data-lucide="car" class="w-4 h-4"></i>
+            </div>
+            <h4 class="font-bold text-sm text-charcoal">Sightseeing & Cabs</h4>
+            <p class="text-xs text-charcoal-muted">Assistance with Theyyam ritual schedules & Kannur airport cabs.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ROOMS & LIVE AVAILABILITY ================= -->
+  <section id="rooms" class="py-20 bg-sand-200/50 border-y border-sand-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header with Dynamic Dates Display -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-teal">Accommodations & Tariffs</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-1.5">
+            Beachfront Rooms & Ocean Suites
+          </h2>
+          <p class="text-charcoal-muted text-sm sm:text-base mt-2 max-w-xl">
+            Thoughtfully appointed with comfortable double beds, ensuite bathrooms, air conditioning, and soothing sea breezes.
+          </p>
+        </div>
+
+        <!-- Live Stay Summary Chip -->
+        <div class="p-3.5 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-center gap-3 self-start md:self-auto">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal flex items-center justify-center">
+            <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs">
+            <span class="text-charcoal-muted block">Selected Stay Dates:</span>
+            <span id="stay-summary-text" class="font-bold text-teal text-sm">Calculating dates...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Room Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- ================= Room 1: Oceanfront Verandah Room ================= -->
+        <div class="room-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-sand-300 flex flex-col group" data-room-id="oceanfront">
+          <!-- Room Image -->
+          <div class="relative h-64 overflow-hidden bg-sand-200">
+            <img 
+              id="room-img-oceanfront"
+              src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896768.jpg?k=4639ddad607cfae571c6473c18977bfa94de399ed3574ed2f94795dd73afaacf&o=" 
+              alt="Deluxe Double Room with Sea View"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80'"
+            >
+            <!-- Badge -->
+            <span class="absolute top-4 left-4 bg-teal/95 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm" id="room-badge-oceanfront">
+              Sea View • Ground Floor Verandah
+            </span>
+            <!-- Live Status Pill -->
+            <span class="room-status-badge absolute top-4 right-4 bg-emerald-600/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm" id="room-status-oceanfront">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Available
+            </span>
+          </div>
+
+          <!-- Room Details -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal" id="room-name-oceanfront">Deluxe Double Room with Sea View</h3>
+              </div>
+              <p class="text-charcoal-muted text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3" id="room-desc-oceanfront">
+                Direct Arabian Sea panorama, comfortable king double bed, private ensuite bathroom, cool tiled floors, and the soothing sound of rolling waves 24/7.
+              </p>
+
+              <!-- Amenities Icons -->
+              <div class="grid grid-cols-2 gap-2 text-xs text-charcoal-muted py-3 border-y border-sand-200">
+                <span class="flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5 text-teal"></i> Direct Sea View</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="wind" class="w-3.5 h-3.5 text-teal"></i> Air Conditioned</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-teal"></i> Free B&B Breakfast</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-teal"></i> High-Speed Wi-Fi</span>
+              </div>
+            </div>
+
+            <!-- Price & Single WhatsApp CTA -->
+            <div class="pt-2 space-y-3.5">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-[11px] text-charcoal-muted block font-medium">Nightly Tariff</span>
+                  <div class="text-2xl font-bold text-teal"><span id="room-rate-oceanfront">₹4,500</span> <span class="text-xs font-normal text-charcoal-muted">/ night</span></div>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-charcoal-muted uppercase tracking-wider block font-medium">Stay Total</span>
+                  <div class="text-sm font-bold text-laterite" id="room-total-oceanfront">₹9,000 for 2 nights</div>
+                </div>
+              </div>
+
+              <!-- SINGLE Prominent WhatsApp CTA -->
+              <button 
+                type="button" 
+                class="btn-room-whatsapp w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-emerald-900/30 transition-all flex items-center justify-center gap-2 group" 
+                data-room="oceanfront"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Book on WhatsApp</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= Room 2: Sea Breeze Balcony Suite ================= -->
+        <div class="room-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-sand-300 flex flex-col group" data-room-id="seabreeze">
+          <!-- Room Image -->
+          <div class="relative h-64 overflow-hidden bg-sand-200">
+            <img 
+              id="room-img-seabreeze"
+              src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929618470.jpg?k=9365bc1bc9e4d580c283fe36b3efff35e3b355aa76482498f7bd76559fbed25f&o=" 
+              alt="Sea Breeze Balcony Double Room"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80'"
+            >
+            <!-- Badge -->
+            <span class="absolute top-4 left-4 bg-laterite/95 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm" id="room-badge-seabreeze">
+              Upper Level • Private Balcony
+            </span>
+            <!-- Live Status Pill -->
+            <span class="room-status-badge absolute top-4 right-4 bg-emerald-600/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm" id="room-status-seabreeze">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Available
+            </span>
+          </div>
+
+          <!-- Room Details -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal" id="room-name-seabreeze">Sea Breeze Balcony Double Room</h3>
+              </div>
+              <p class="text-charcoal-muted text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3" id="room-desc-seabreeze">
+                Upper-floor room with private balcony overlooking the Arabian Sea horizon. Features comfortable double bed, dedicated wooden work desk, and artisan bath.
+              </p>
+
+              <!-- Amenities Icons -->
+              <div class="grid grid-cols-2 gap-2 text-xs text-charcoal-muted py-3 border-y border-sand-200">
+                <span class="flex items-center gap-1.5"><i data-lucide="compass" class="w-3.5 h-3.5 text-teal"></i> Private Balcony</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="wind" class="w-3.5 h-3.5 text-teal"></i> Air Conditioned</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-teal"></i> Free B&B Breakfast</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="laptop" class="w-3.5 h-3.5 text-teal"></i> Dedicated Desk</span>
+              </div>
+            </div>
+
+            <!-- Price & Single WhatsApp CTA -->
+            <div class="pt-2 space-y-3.5">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-[11px] text-charcoal-muted block font-medium">Nightly Tariff</span>
+                  <div class="text-2xl font-bold text-teal"><span id="room-rate-seabreeze">₹5,200</span> <span class="text-xs font-normal text-charcoal-muted">/ night</span></div>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-charcoal-muted uppercase tracking-wider block font-medium">Stay Total</span>
+                  <div class="text-sm font-bold text-laterite" id="room-total-seabreeze">₹10,400 for 2 nights</div>
+                </div>
+              </div>
+
+              <!-- SINGLE Prominent WhatsApp CTA -->
+              <button 
+                type="button" 
+                class="btn-room-whatsapp w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-emerald-900/30 transition-all flex items-center justify-center gap-2 group" 
+                data-room="seabreeze"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Book on WhatsApp</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= Room 3: Beachside Garden Palm Room ================= -->
+        <div class="room-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-sand-300 flex flex-col group" data-room-id="garden">
+          <!-- Room Image -->
+          <div class="relative h-64 overflow-hidden bg-sand-200">
+            <img 
+              id="room-img-garden"
+              src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/941406497.jpg?k=4720a607608d4fb6a663fbf1f4265e93398f05a740aa3ba3410e783649137783&o=" 
+              alt="Beachside Garden Palm Room"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80'"
+            >
+            <!-- Badge -->
+            <span class="absolute top-4 left-4 bg-teal-800/95 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm" id="room-badge-garden">
+              Ground Floor • Palm Terrace
+            </span>
+            <!-- Live Status Pill -->
+            <span class="room-status-badge absolute top-4 right-4 bg-emerald-600/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm" id="room-status-garden">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Available
+            </span>
+          </div>
+
+          <!-- Room Details -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal" id="room-name-garden">Beachside Garden Palm Room</h3>
+              </div>
+              <p class="text-charcoal-muted text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3" id="room-desc-garden">
+                Peaceful room nestled close to coconut palms with covered shaded patio. Direct steps to the beach gate, air-conditioned comfort, and tranquil ocean breezes.
+              </p>
+
+              <!-- Amenities Icons -->
+              <div class="grid grid-cols-2 gap-2 text-xs text-charcoal-muted py-3 border-y border-sand-200">
+                <span class="flex items-center gap-1.5"><i data-lucide="trees" class="w-3.5 h-3.5 text-teal"></i> Palm Patio</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="wind" class="w-3.5 h-3.5 text-teal"></i> Air Conditioned</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-teal"></i> Free B&B Breakfast</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="bath" class="w-3.5 h-3.5 text-teal"></i> Ensuite Bathroom</span>
+              </div>
+            </div>
+
+            <!-- Price & Single WhatsApp CTA -->
+            <div class="pt-2 space-y-3.5">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-[11px] text-charcoal-muted block font-medium">Nightly Tariff</span>
+                  <div class="text-2xl font-bold text-teal"><span id="room-rate-garden">₹3,800</span> <span class="text-xs font-normal text-charcoal-muted">/ night</span></div>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-charcoal-muted uppercase tracking-wider block font-medium">Stay Total</span>
+                  <div class="text-sm font-bold text-laterite" id="room-total-garden">₹7,600 for 2 nights</div>
+                </div>
+              </div>
+
+              <!-- SINGLE Prominent WhatsApp CTA -->
+              <button 
+                type="button" 
+                class="btn-room-whatsapp w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-emerald-900/30 transition-all flex items-center justify-center gap-2 group" 
+                data-room="garden"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Book on WhatsApp</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= INTERACTIVE AVAILABILITY CALENDAR ================= -->
+      <div class="mt-16 bg-white rounded-3xl p-6 sm:p-10 border border-sand-300 shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-sand-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">Live Monthly Schedule</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mt-1">Interactive Room Availability Calendar</h3>
+            <p class="text-xs sm:text-sm text-charcoal-muted mt-1">
+              Select a room below to view available dates (green) and reserved dates (strikethrough). Click any available date to set your check-in.
+            </p>
+          </div>
+
+          <!-- Room Selector Tabs -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="cal-room-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-teal text-white shadow-sm" data-room-id="oceanfront">
+              Oceanfront Verandah
+            </button>
+            <button type="button" class="cal-room-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-sand-100 text-charcoal hover:bg-sand-200" data-room-id="seabreeze">
+              Sea Breeze Balcony
+            </button>
+            <button type="button" class="cal-room-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-sand-100 text-charcoal hover:bg-sand-200" data-room-id="garden">
+              Garden Palm Cottage
+            </button>
+          </div>
+        </div>
+
+        <!-- Month Navigation & Calendar Grid -->
+        <div class="mt-6 max-w-xl mx-auto">
+          <div class="flex items-center justify-between mb-4">
+            <button type="button" id="cal-prev-month" class="p-2 rounded-xl hover:bg-sand-100 text-charcoal transition-colors" aria-label="Previous Month">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <h4 id="cal-month-title" class="font-serif text-lg font-bold text-charcoal">December 2026</h4>
+            <button type="button" id="cal-next-month" class="p-2 rounded-xl hover:bg-sand-100 text-charcoal transition-colors" aria-label="Next Month">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Weekday Labels -->
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-charcoal-muted uppercase tracking-wider mb-2">
+            <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+          </div>
+
+          <!-- Calendar Days Grid (Populated via JS) -->
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 text-center text-xs">
+            <!-- Dynamically populated by JS renderCalendar() -->
+          </div>
+
+          <!-- Legend -->
+          <div class="mt-6 pt-4 border-t border-sand-200 flex flex-wrap items-center justify-center gap-6 text-xs text-charcoal-muted">
+            <span class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-lg bg-teal/15 text-teal border border-teal/40 flex items-center justify-center font-bold text-[9px]">✓</span>
+              <span>Available Date</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-lg bg-sand-200 text-charcoal-muted line-through flex items-center justify-center text-[9px]">✕</span>
+              <span>Booked / Reserved</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-lg bg-teal text-white flex items-center justify-center text-[9px]">●</span>
+              <span>Your Selection</span>
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LIFE AT PERCH BY THE SEA - REAL PHOTO GALLERY ================= -->
+  <section id="gallery" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-laterite">Certified Property Photography</span>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight mt-1.5">
+        Life at Perch by the Sea
+      </h2>
+      <p class="text-charcoal-muted text-sm sm:text-base mt-3 leading-relaxed">
+        Real unedited moments, sweeping Arabian Sea views, intimate rooms, and verandahs from Agoda & Booking.com (Property ID: 63999257). Click any photo to view in high-resolution fullscreen.
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-6">
+        <button type="button" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-teal text-white shadow-sm" data-category="all">
+          All Photos (<span id="gallery-count-all">32</span>)
+        </button>
+        <button type="button" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-sand-200 text-charcoal hover:bg-sand-300" data-category="property">
+          Property & Sea Views
+        </button>
+        <button type="button" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-sand-200 text-charcoal hover:bg-sand-300" data-category="room">
+          Rooms & Suites
+        </button>
+        <button type="button" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-sand-200 text-charcoal hover:bg-sand-300" data-category="dining">
+          Dining & Malabar Food
+        </button>
+        <button type="button" class="gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-sand-200 text-charcoal hover:bg-sand-300" data-category="facility">
+          Homestay & Garden
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Gallery Grid Container (Populated via JS) -->
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <!-- Dynamically rendered by renderGallery() in JS -->
+    </div>
+
+    <!-- Gallery WhatsApp Banner -->
+    <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-teal text-white flex items-center justify-center shrink-0 shadow-md">
+          <i data-lucide="camera" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h4 class="font-serif text-lg font-bold text-teal">Looking for live room tour videos?</h4>
+          <p class="text-xs sm:text-sm text-charcoal-muted mt-0.5">We are happy to share latest beach sunset clips and 360° room walkthroughs on WhatsApp.</p>
+        </div>
+      </div>
+      <a href="https://wa.me/919495012345?text=Hi!%20Could%20you%20please%20share%20latest%20photos%20and%20videos%20of%20Perch%20by%20the%20Sea?" target="_blank" class="shrink-0 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Request Videos on WhatsApp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= GUEST REVIEWS & REPUTATION ================= -->
+  <section id="reviews" class="py-20 bg-sand-100 border-t border-sand-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Verified Rating Banner -->
+      <div class="bg-gradient-to-br from-teal-900 to-teal-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Rating Score Box -->
+          <div class="lg:col-span-5 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center text-center shadow-inner">
+              <span class="font-serif text-4xl sm:text-5xl font-extrabold text-amber-300 leading-none">9.6</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-widest text-sand-200 font-semibold mt-1">out of 10</span>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-1">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Exceptional Rating
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Guest-Favorite Stay in Kannur</h3>
+              <p class="text-xs sm:text-sm text-sand-300 mt-1">
+                Verified reviews from travelers on Agoda & Booking.com (Property ID: 63999257).
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature Trust Badges -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-8">
+            <div class="space-y-1">
+              <div class="text-amber-300 font-bold text-lg flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> 10.0 / 10
+              </div>
+              <p class="text-xs font-bold text-white">Direct Beach Location</p>
+              <p class="text-[11px] text-sand-300">Zero distance to Adikadalayi sand</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-amber-300 font-bold text-lg flex items-center gap-1.5">
+                <i data-lucide="heart" class="w-4 h-4"></i> 9.8 / 10
+              </div>
+              <p class="text-xs font-bold text-white">Host Warmth & Care</p>
+              <p class="text-[11px] text-sand-300">Family-style personalized care</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-amber-300 font-bold text-lg flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> 9.7 / 10
+              </div>
+              <p class="text-xs font-bold text-white">Sparkling Cleanliness</p>
+              <p class="text-[11px] text-sand-300">Spotless rooms & fresh linens</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3 Real Review Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Review 1 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sand-300 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex text-amber-400 text-sm">★★★★★</div>
+              <span class="text-[11px] font-bold text-teal bg-teal-50 px-2.5 py-0.5 rounded-full">10 / 10 Rating</span>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed italic">
+              "Waking up to the sea breeze and hearing the waves all night was pure magic. The homemade Appam and fish stew prepared by the host family was without doubt the best food we ate in all of Kerala!"
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-sand-200 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal text-white font-bold text-xs flex items-center justify-center">
+              DR
+            </div>
+            <div>
+              <h5 class="text-xs font-bold text-charcoal">Deepa & Rahul M.</h5>
+              <p class="text-[11px] text-charcoal-muted">Bangalore, India • Verified Stay</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sand-300 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex text-amber-400 text-sm">★★★★★</div>
+              <span class="text-[11px] font-bold text-teal bg-teal-50 px-2.5 py-0.5 rounded-full">9.8 / 10 Rating</span>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed italic">
+              "A true coastal sanctuary in Kannur. The room was spotless, peaceful, and stepping out through the private beach gate directly onto Adikadalayi Beach at sunset was completely unforgettable."
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-sand-200 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-laterite text-white font-bold text-xs flex items-center justify-center">
+              MT
+            </div>
+            <div>
+              <h5 class="text-xs font-bold text-charcoal">Michael T.</h5>
+              <p class="text-[11px] text-charcoal-muted">Munich, Germany • Verified Stay</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sand-300 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex text-amber-400 text-sm">★★★★★</div>
+              <span class="text-[11px] font-bold text-teal bg-teal-50 px-2.5 py-0.5 rounded-full">10 / 10 Rating</span>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed italic">
+              "The hosts are exceptionally warm and attentive. They guided us on Theyyam ritual schedules, arranged a trustworthy airport taxi, and served fresh filter coffee on the verandah each morning. 10/10!"
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-sand-200 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-800 text-white font-bold text-xs flex items-center justify-center">
+              LS
+            </div>
+            <div>
+              <h5 class="text-xs font-bold text-charcoal">Lakshmi S.</h5>
+              <p class="text-[11px] text-charcoal-muted">Kochi, India • Verified Stay</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MALABAR BED & BREAKFAST EXPERIENCE ================= -->
+  <section id="breakfast" class="py-20 bg-sand-200/40 border-t border-sand-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Breakfast Narrative -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">Complimentary Daily Breakfast</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-1.5 leading-[1.2]">
+              Savor Authentic Malabar Morning Delicacies
+            </h2>
+          </div>
+
+          <p class="text-charcoal-muted text-sm sm:text-base leading-relaxed">
+            Every morning at Perch by the Sea is an introduction to cherished North Kerala culinary traditions. Prepared fresh in our homestay kitchen using organic local ingredients, breakfast is served warm on the verandah overlooking the waves.
+          </p>
+
+          <!-- 4 Breakfast Specialties -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-start gap-3">
+              <span class="text-xl">🥞</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-charcoal">Lacy Appam & Stew</h4>
+                <p class="text-xs text-charcoal-muted mt-0.5">Fermented rice hoppers paired with aromatic coconut milk vegetable stew.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-start gap-3">
+              <span class="text-xl">🥥</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-charcoal">Puttu & Kadala Curry</h4>
+                <p class="text-xs text-charcoal-muted mt-0.5">Steamed rice cylinders with grated coconut and spiced Malabar black chickpea gravy.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-start gap-3">
+              <span class="text-xl">☕</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-charcoal">Kannur Filter Coffee</h4>
+                <p class="text-xs text-charcoal-muted mt-0.5">Freshly decocted coffee roasted in Kerala, or fresh spiced ginger chai.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-start gap-3">
+              <span class="text-xl">🍌</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-charcoal">Tropical Coastal Fruits</h4>
+                <p class="text-xs text-charcoal-muted mt-0.5">Sweet local Nendran bananas, tender coconut water, and seasonal papayas.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evening Dining Callout -->
+          <div class="p-4 rounded-2xl bg-laterite-50 border border-laterite-200/80 text-xs sm:text-sm text-laterite-700 flex items-center gap-3">
+            <i data-lucide="utensils-crossed" class="w-5 h-5 text-laterite shrink-0"></i>
+            <span><strong>Evening Fresh Seafood Dinner:</strong> Fresh catch of the day (Ayala, Karimeen, Kingfish) prepared with Malabar coastal spices upon advance request (₹850/guest).</span>
+          </div>
+        </div>
+
+        <!-- Breakfast Imagery -->
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-sand-200">
+            <img 
+              src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362812146.jpg?k=9e593548d6e6aa697c6090150307e1f4c78a915ba581b7ed5a0fee09a7d875fb&o=" 
+              alt="Verandah Ocean Breakfast Setup at Perch by the Sea"
+              class="w-full h-[400px] object-cover hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80'"
+            >
+          </div>
+          <div class="absolute -bottom-5 -left-5 bg-white p-4 rounded-2xl shadow-xl border border-sand-300 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-teal text-white flex items-center justify-center font-bold">
+              <i data-lucide="check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-charcoal">100% Homemade</p>
+              <p class="text-[11px] text-charcoal-muted">Included with every room stay</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPLORE KANNUR GUIDE ================= -->
+  <section id="kannur" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-teal">Land of Looms & Lores</span>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight mt-1.5">
+        Explore Magical Kannur
+      </h2>
+      <p class="text-charcoal-muted text-sm sm:text-base mt-3">
+        From ancient mystical fire rituals to Asia's longest drive-in beach, North Kerala offers vibrant living heritage untouched by mass tourism.
+      </p>
+    </div>
+
+    <!-- 4 Exploration Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Card 1: Theyyam -->
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-sand-300 group flex flex-col">
+        <div class="h-48 overflow-hidden relative bg-sand-200">
+          <img 
+            src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=600&q=80" 
+            alt="Theyyam Ritual Performance in Kannur"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80'"
+          >
+          <span class="absolute top-3 left-3 bg-laterite text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+            Sacred Ritual
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-charcoal group-hover:text-laterite transition-colors">Theyyam Performances</h4>
+            <p class="text-xs text-charcoal-muted mt-2 leading-relaxed">
+              Experience the ancient, trance-like sacred dance rituals, vibrant red face paint, and fire blessings at village temples across Kannur (Oct to May).
+            </p>
+          </div>
+          <span class="text-[11px] font-semibold text-teal mt-4 flex items-center gap-1">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Host can guide schedule
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 2: Muzhappilangad Drive-in Beach -->
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-sand-300 group flex flex-col">
+        <div class="h-48 overflow-hidden relative bg-sand-200">
+          <img 
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" 
+            alt="Muzhappilangad Drive-in Beach Kannur"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80'"
+          >
+          <span class="absolute top-3 left-3 bg-teal text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+            18 km from Stay
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-charcoal group-hover:text-teal transition-colors">Muzhappilangad Beach</h4>
+            <p class="text-xs text-charcoal-muted mt-2 leading-relaxed">
+              Asia's longest drive-in beach stretching 4 km of hard-packed golden sand. Drive cars or bikes directly alongside splashing Arabian Sea waves.
+            </p>
+          </div>
+          <span class="text-[11px] font-semibold text-teal mt-4 flex items-center gap-1">
+            <i data-lucide="car" class="w-3.5 h-3.5"></i> 25 mins drive
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 3: St. Angelo Fort & Lighthouse -->
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-sand-300 group flex flex-col">
+        <div class="h-48 overflow-hidden relative bg-sand-200">
+          <img 
+            src="https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=600&q=80" 
+            alt="St Angelo Fort Kannur"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80'"
+          >
+          <span class="absolute top-3 left-3 bg-charcoal text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+            4 km from Stay
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-charcoal group-hover:text-charcoal-muted transition-colors">St. Angelo Fort</h4>
+            <p class="text-xs text-charcoal-muted mt-2 leading-relaxed">
+              Magnificent 1505 Portuguese seaside stone fort overlooking Mopla Bay fishing harbor and Kannur's historic striped lighthouse.
+            </p>
+          </div>
+          <span class="text-[11px] font-semibold text-teal mt-4 flex items-center gap-1">
+            <i data-lucide="landmark" class="w-3.5 h-3.5"></i> 10 mins auto-rickshaw
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 4: Adikadalayi Sunset Walk -->
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-sand-300 group flex flex-col">
+        <div class="h-48 overflow-hidden relative bg-sand-200">
+          <img 
+            src="https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896520.jpg?k=ec8d5d02499b33573dc9b4bf30d87d8615a44478c21b8420c36010ed198482dc&o=" 
+            alt="Sunset at Adikadalayi Beach"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80'"
+          >
+          <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+            0 Meters Away
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-charcoal group-hover:text-emerald-700 transition-colors">Adikadalayi Sunset Walk</h4>
+            <p class="text-xs text-charcoal-muted mt-2 leading-relaxed">
+              A serene, uncrowded fishing beach right outside the homestay gate. Watch playful dolphins surfacing at sunrise and colorful traditional wooden catamarans.
+            </p>
+          </div>
+          <span class="text-[11px] font-semibold text-teal mt-4 flex items-center gap-1">
+            <i data-lucide="footprints" class="w-3.5 h-3.5"></i> At your doorstep
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LOCATION & TRAVEL INFO ================= -->
+  <section id="location" class="py-20 bg-sand-200/50 border-t border-sand-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Distances & Contact Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-teal">Getting to the Beach</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight mt-1.5">
+              Location & Travel Directions
+            </h2>
+            <p class="text-charcoal-muted text-sm sm:text-base mt-2">
+              Perch by the Sea is situated in the peaceful coastal hamlet of Adikadalayi, Burnacherry, Kannur, comfortably accessible from airport and train stations.
+            </p>
+          </div>
+
+          <!-- Transit Distance Cards -->
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal flex items-center justify-center">
+                  <i data-lucide="plane" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-charcoal">Kannur Int'l Airport (CNN)</h4>
+                  <p class="text-[11px] text-charcoal-muted">Direct airport pickup cabs arranged (₹1,200)</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-teal bg-teal-50 px-2.5 py-1 rounded-lg">~30 km (45m)</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-laterite-50 text-laterite flex items-center justify-center">
+                  <i data-lucide="train" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-charcoal">Kannur Railway Station (CAN)</h4>
+                  <p class="text-[11px] text-charcoal-muted">Quick taxi or auto-rickshaw from main town</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-laterite bg-laterite-50 px-2.5 py-1 rounded-lg">~4 km (10m)</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-sand-300 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="bus" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-charcoal">Kannur New Bus Stand</h4>
+                  <p class="text-[11px] text-charcoal-muted">KSRTC Interstate & Deluxe buses</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">~5 km (12m)</span>
+            </div>
+          </div>
+
+          <!-- Direct Host Contact Box -->
+          <div class="p-5 rounded-2xl bg-white border border-sand-300 shadow-sm space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Direct Host Contact</h4>
+            <div class="space-y-2 text-xs text-charcoal">
+              <div class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-laterite shrink-0"></i>
+                <span id="contact-address-text">Adikadalayi Beach Road, Burnacherry, Kannur, Kerala 670007</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-teal shrink-0"></i>
+                <span id="contact-phone-text">+91 94950 12345</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4 text-teal shrink-0"></i>
+                <span id="contact-email-text">stay@perchbythesea.com</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Google Map Embed -->
+        <div class="lg:col-span-7 h-[420px] rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-sand-200">
+          <iframe 
+            title="Perch by the Sea Adikadalayi Kannur Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3904.6067339798547!2d75.3615598!3d11.8596646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba422c5e533cb99%3A0xc39f9702ba7eb904!2sAdikadalayi%20Beach!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full h-full grayscale-[0.2] hover:grayscale-0 transition-all"
+          ></iframe>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-teal-950 text-sand-200 border-t border-teal-900 pt-16 pb-24 sm:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-teal-900/80">
+        
+        <!-- Brand Summary -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-teal text-white flex items-center justify-center shadow-md">
+              <i data-lucide="waves" class="w-5 h-5"></i>
+            </div>
+            <span class="font-serif text-2xl font-bold text-sand-50">Perch by the Sea</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sand-300 leading-relaxed max-w-sm">
+            An intimate beachfront homestay & Malabar bed-and-breakfast in Adikadalayi, Kannur, Kerala. Direct beach access, calming Arabian Sea tides, and authentic Kerala home-cooked hospitality.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-amber-300 text-xs font-semibold">
+            <span>★ 9.6 / 10 Exceptional</span>
+            <span class="text-sand-300">• Agoda ID: 63999257</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-base font-bold text-sand-50">The Homestay</h4>
+          <ul class="space-y-2 text-xs text-sand-300">
+            <li><a href="#story" class="hover:text-laterite transition-colors">About Our Stay</a></li>
+            <li><a href="#rooms" class="hover:text-laterite transition-colors">Rooms & Tariffs</a></li>
+            <li><a href="#gallery" class="hover:text-laterite transition-colors">Real Photo Gallery</a></li>
+            <li><a href="#reviews" class="hover:text-laterite transition-colors">Guest Reviews (9.6)</a></li>
+            <li><a href="#breakfast" class="hover:text-laterite transition-colors">Malabar Breakfast</a></li>
+          </ul>
+        </div>
+
+        <!-- Explore Kannur -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-base font-bold text-sand-50">Explore Kannur</h4>
+          <ul class="space-y-2 text-xs text-sand-300">
+            <li><a href="#kannur" class="hover:text-laterite transition-colors">Theyyam Rituals Guide</a></li>
+            <li><a href="#kannur" class="hover:text-laterite transition-colors">Muzhappilangad Beach</a></li>
+            <li><a href="#kannur" class="hover:text-laterite transition-colors">St. Angelo Fort</a></li>
+            <li><a href="#location" class="hover:text-laterite transition-colors">Airport Taxi Service</a></li>
+            <li><a href="#location" class="hover:text-laterite transition-colors">Directions & Map</a></li>
+          </ul>
+        </div>
+
+        <!-- Host Direct Contact -->
+        <div class="space-y-3">
+          <h4 class="font-serif text-base font-bold text-sand-50">Contact Host</h4>
+          <p class="text-xs text-sand-300 leading-relaxed">
+            Adikadalayi Beach Road, Burnacherry, Kannur, Kerala 670007, India
+          </p>
+          <div class="pt-1 space-y-2">
+            <a href="https://wa.me/919495012345" target="_blank" class="inline-flex items-center gap-2 text-xs text-emerald-400 hover:text-emerald-300 font-semibold">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> +91 94950 12345 (WhatsApp)
+            </a>
+            <p class="text-xs text-sand-400 flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-sand-400"></i> stay@perchbythesea.com
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright & Discreet Admin Access -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand-400 sm:pr-20">
+        <p>© 2026 Perch by the Sea. All rights reserved. Adikadalayi, Kannur, Kerala.</p>
+        <div class="flex items-center gap-6">
+          <a href="#privacy-policy" id="footer-privacy-btn" class="hover:text-sand-200 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-sand-200 transition-colors">House Rules</a>
+          <button id="footer-admin-btn" type="button" class="relative z-10 cursor-pointer text-sand-300 hover:text-laterite transition-colors flex items-center gap-1.5 font-medium">
+            <i data-lucide="key" class="w-3.5 h-3.5"></i> Admin Login
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= WHATSAPP BOOKING DRAWER / MODAL ================= -->
+  <div id="whatsapp-booking-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sand-300 my-8 animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Modal Header -->
+      <div class="bg-teal text-white p-5 sm:p-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-300"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold">Book on WhatsApp</h3>
+            <p class="text-xs text-teal-100">Direct booking with host • Instant availability confirmation</p>
+          </div>
+        </div>
+        <button type="button" id="close-wa-modal-btn" class="text-white/80 hover:text-white p-2 rounded-xl hover:bg-white/10 transition-colors" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-6 text-charcoal">
+        
+        <!-- Room & Dates Summary Card -->
+        <div class="p-4 rounded-2xl bg-sand-100 border border-sand-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-teal" id="modal-room-title">Oceanfront Verandah Room</h4>
+            <span class="text-xs font-bold text-laterite" id="modal-room-rate">₹4,500 / night</span>
+          </div>
+          <p class="text-xs text-charcoal-muted" id="modal-dates-display">
+            Check-in: Tomorrow | Check-out: 2 Nights later (2 Nights, 2 Guests)
+          </p>
+        </div>
+
+        <!-- Optional Add-ons -->
+        <div class="space-y-3">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Optional Homestay Add-ons</h5>
+          
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-sand-300 hover:border-teal bg-white cursor-pointer transition-colors">
+            <input type="checkbox" id="addon-pickup" class="mt-0.5 rounded text-teal focus:ring-teal cursor-pointer">
+            <div class="text-xs flex-1">
+              <span class="font-bold text-charcoal block">Kannur Int'l Airport Cab Pickup (+₹1,200)</span>
+              <span class="text-charcoal-muted text-[11px]">Direct taxi from CNN airport arrival hall to the homestay doorstep.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-sand-300 hover:border-teal bg-white cursor-pointer transition-colors">
+            <input type="checkbox" id="addon-dinner" class="mt-0.5 rounded text-teal focus:ring-teal cursor-pointer">
+            <div class="text-xs flex-1">
+              <span class="font-bold text-charcoal block">Home-Cooked Malabar Seafood Dinner</span>
+              <span class="text-charcoal-muted text-[11px]" id="addon-dinner-label">+₹850 / guest (Daily fresh catch with Malabar spices & Kerala rice).</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Itemized Calculation -->
+        <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200/80 space-y-2 text-xs">
+          <div class="flex justify-between text-charcoal-muted">
+            <span id="bill-room-label">Room Tariff (₹4,500 × 2 nights)</span>
+            <span class="font-semibold text-charcoal" id="bill-room-amount">₹9,000</span>
+          </div>
+          <div class="flex justify-between text-emerald-700">
+            <span>Kerala Bed & Breakfast (Complimentary)</span>
+            <span class="font-bold">FREE (₹0)</span>
+          </div>
+          <div id="bill-pickup-row" class="hidden flex justify-between text-charcoal-muted">
+            <span>Kannur Airport Cab Pickup</span>
+            <span class="font-semibold text-charcoal">₹1,200</span>
+          </div>
+          <div id="bill-dinner-row" class="hidden flex justify-between text-charcoal-muted">
+            <span id="bill-dinner-label">Malabar Seafood Dinner</span>
+            <span class="font-semibold text-charcoal" id="bill-dinner-amount">₹1,700</span>
+          </div>
+          <div class="flex justify-between text-charcoal-muted">
+            <span>Government GST (12%)</span>
+            <span class="font-semibold text-charcoal" id="bill-tax-amount">₹1,080</span>
+          </div>
+          <div class="pt-2 border-t border-teal-200 flex justify-between text-sm font-bold text-teal">
+            <span>Total Estimated Tariff</span>
+            <span class="text-base text-laterite" id="bill-total-amount">₹10,080</span>
+          </div>
+        </div>
+
+        <!-- Guest Details Form -->
+        <div class="space-y-3">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Your Contact Information</h5>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="wa-guest-name" class="block text-[11px] font-semibold text-charcoal mb-1">Your Full Name *</label>
+              <input type="text" id="wa-guest-name" placeholder="e.g. Aditi Sharma" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-sand-50 focus:ring-2 focus:ring-teal outline-none" required>
+            </div>
+            <div>
+              <label for="wa-guest-phone" class="block text-[11px] font-semibold text-charcoal mb-1">Phone / WhatsApp Number *</label>
+              <input type="tel" id="wa-guest-phone" placeholder="e.g. +91 98765 43210" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-sand-50 focus:ring-2 focus:ring-teal outline-none" required>
+            </div>
+          </div>
+
+          <div>
+            <label for="wa-guest-notes" class="block text-[11px] font-semibold text-charcoal mb-1">Special Requests (Optional)</label>
+            <input type="text" id="wa-guest-notes" placeholder="e.g. Arriving around 3 PM, ground floor room preferred" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-sand-50 focus:ring-2 focus:ring-teal outline-none">
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="pt-2">
+          <button 
+            type="button" 
+            id="btn-send-whatsapp-booking"
+            class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg hover:shadow-emerald-900/30 transition-all flex items-center justify-center gap-2 group"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Send Booking on WhatsApp</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </button>
+          <p class="text-[11px] text-center text-charcoal-muted mt-2">
+            Opens official WhatsApp directly. No advance payment required online.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= INTERACTIVE FULLSCREEN LIGHTBOX MODAL ================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 modal-backdrop hidden flex flex-col justify-between p-4 sm:p-6 transition-all">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between text-white py-2 px-2 z-10">
+      <div>
+        <h4 id="lightboxTitle" class="font-serif text-lg sm:text-xl font-bold">Property View</h4>
+        <span id="lightboxCategory" class="text-xs text-sand-300 uppercase tracking-widest">Property & Sea Views</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="lightboxCounter" class="text-xs bg-white/20 backdrop-blur-md px-3 py-1 rounded-full font-mono">1 / 32</span>
+        <button type="button" id="closeLightboxBtn" class="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors" aria-label="Close Lightbox">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Image Display Container -->
+    <div class="flex-1 flex items-center justify-center p-2 sm:p-6 relative select-none">
+      <!-- Previous Button -->
+      <button type="button" id="prevLightboxBtn" class="absolute left-2 sm:left-6 p-3 rounded-full bg-black/50 hover:bg-teal text-white transition-all transform hover:scale-110 z-20" aria-label="Previous Photo">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Center Image -->
+      <img id="lightboxImg" src="" alt="Enlarged Homestay Photo" class="max-h-[78vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-2xl shadow-2xl transition-all duration-300">
+
+      <!-- Next Button -->
+      <button type="button" id="nextLightboxBtn" class="absolute right-2 sm:right-6 p-3 rounded-full bg-black/50 hover:bg-teal text-white transition-all transform hover:scale-110 z-20" aria-label="Next Photo">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Caption Bar -->
+    <div class="text-center text-sand-300 text-xs py-2 select-none">
+      <span>Use left & right keyboard arrows to navigate • Esc to close</span>
+    </div>
+  </div>
+
+  <!-- ================= HOST ADMIN LOGIN MODAL ================= -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-sand-300 space-y-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal text-white flex items-center justify-center">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal">Host Admin Portal</h3>
+        </div>
+        <button type="button" id="close-admin-login-btn" class="text-charcoal-muted hover:text-charcoal p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-charcoal-muted">
+        Sign in to manage real homestay images, room tariffs, blocked dates, and guest inquiries.
+      </p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Username</label>
+          <input type="text" id="admin-username-input" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-xs bg-sand-50 focus:ring-2 focus:ring-teal outline-none font-medium" placeholder="admin" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Password</label>
+          <input type="password" id="admin-password-input" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-xs bg-sand-50 focus:ring-2 focus:ring-teal outline-none font-medium" placeholder="••••••••" required>
+        </div>
+
+        <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+          Invalid username or password. (Default: admin / perch2026)
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-teal hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-1.5">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Portal
+        </button>
+      </form>
+
+      <div class="p-3 rounded-xl bg-sand-100 text-[11px] text-charcoal-muted text-center border border-sand-200">
+        Demo Credentials: <strong class="text-teal">admin</strong> / <strong class="text-teal">perch2026</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HOST ADMIN DASHBOARD MODAL ================= -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-sand-300 my-auto overflow-hidden">
+      
+      <!-- Dashboard Top Header -->
+      <div class="bg-charcoal text-white p-5 sm:p-6 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-teal text-white flex items-center justify-center shadow-md">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">Perch by the Sea — Host Management Portal</h3>
+            <p class="text-xs text-sand-300">Live Customization & Real Photos Management (Agoda Property 63999257)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="admin-logout-btn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-sand-200 transition-colors">
+            Log Out
+          </button>
+          <button type="button" id="close-admin-dash-btn" class="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Navigation Tabs -->
+      <div class="flex border-b border-sand-300 bg-sand-100 px-6 overflow-x-auto shrink-0 gap-1 sm:gap-4 text-xs font-bold">
+        <button type="button" class="admin-tab-btn py-3.5 px-3 border-b-2 border-teal text-teal whitespace-nowrap flex items-center gap-1.5" data-tab="media">
+          <i data-lucide="image" class="w-4 h-4"></i> Photos & Gallery Manager
+        </button>
+        <button type="button" class="admin-tab-btn py-3.5 px-3 border-b-2 border-transparent text-charcoal-muted hover:text-charcoal whitespace-nowrap flex items-center gap-1.5" data-tab="tariffs">
+          <i data-lucide="tag" class="w-4 h-4"></i> Room Rates & Details
+        </button>
+        <button type="button" class="admin-tab-btn py-3.5 px-3 border-b-2 border-transparent text-charcoal-muted hover:text-charcoal whitespace-nowrap flex items-center gap-1.5" data-tab="calendar">
+          <i data-lucide="calendar-x" class="w-4 h-4"></i> Date Blocker
+        </button>
+        <button type="button" class="admin-tab-btn py-3.5 px-3 border-b-2 border-transparent text-charcoal-muted hover:text-charcoal whitespace-nowrap flex items-center gap-1.5" data-tab="reservations">
+          <i data-lucide="inbox" class="w-4 h-4"></i> Inquiries (<span id="admin-bookings-count">0</span>)
+        </button>
+        <button type="button" class="admin-tab-btn py-3.5 px-3 border-b-2 border-transparent text-charcoal-muted hover:text-charcoal whitespace-nowrap flex items-center gap-1.5" data-tab="settings">
+          <i data-lucide="settings" class="w-4 h-4"></i> Host Settings
+        </button>
+      </div>
+
+      <!-- Dashboard Scrollable Tab Contents Container -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-8 text-charcoal">
+        
+        <!-- ================= TAB 1: PHOTOS & MEDIA (USER'S PRIMARY REQUEST) ================= -->
+        <div id="tab-media" class="admin-tab-content space-y-8">
+          
+          <!-- Section A: Primary Website Images -->
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-serif text-lg font-bold text-teal">Primary Website Banners & Room Covers</h4>
+              <p class="text-xs text-charcoal-muted">Update key hero photography, homestay story image, and individual room covers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Hero Photo -->
+              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+                <label class="block text-xs font-bold text-charcoal">Hero Section Background Photo</label>
+                <div class="h-32 rounded-xl overflow-hidden bg-sand-200">
+                  <img id="admin-preview-hero" src="" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                  <input type="file" id="file-upload-hero" accept="image/*" class="text-[11px] block w-full text-charcoal file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal-50 file:text-teal hover:file:bg-teal-100 cursor-pointer">
+                  <input type="text" id="url-input-hero" placeholder="Or paste image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+
+              <!-- Story Photo -->
+              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+                <label class="block text-xs font-bold text-charcoal">Homestay Story Verandah Photo</label>
+                <div class="h-32 rounded-xl overflow-hidden bg-sand-200">
+                  <img id="admin-preview-story" src="" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                  <input type="file" id="file-upload-story" accept="image/*" class="text-[11px] block w-full text-charcoal file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal-50 file:text-teal hover:file:bg-teal-100 cursor-pointer">
+                  <input type="text" id="url-input-story" placeholder="Or paste image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+
+              <!-- Room 1 Oceanfront Photo -->
+              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+                <label class="block text-xs font-bold text-charcoal">Oceanfront Room Cover Photo</label>
+                <div class="h-32 rounded-xl overflow-hidden bg-sand-200">
+                  <img id="admin-preview-room-oceanfront" src="" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                  <input type="file" id="file-upload-room-oceanfront" accept="image/*" class="text-[11px] block w-full text-charcoal file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal-50 file:text-teal hover:file:bg-teal-100 cursor-pointer">
+                  <input type="text" id="url-input-room-oceanfront" placeholder="Or paste image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+
+              <!-- Room 2 Sea Breeze Photo -->
+              <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+                <label class="block text-xs font-bold text-charcoal">Sea Breeze Suite Cover Photo</label>
+                <div class="h-32 rounded-xl overflow-hidden bg-sand-200">
+                  <img id="admin-preview-room-seabreeze" src="" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                  <input type="file" id="file-upload-room-seabreeze" accept="image/*" class="text-[11px] block w-full text-charcoal file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal-50 file:text-teal hover:file:bg-teal-100 cursor-pointer">
+                  <input type="text" id="url-input-room-seabreeze" placeholder="Or paste image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" id="btn-save-media" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i> Save Primary Photos
+              </button>
+            </div>
+          </div>
+
+          <!-- Section B: REAL HOMESTAY GALLERY & IMAGES MANAGER (USER'S EXPLICIT REQUEST) -->
+          <div class="mt-8 pt-6 border-t border-sand-300 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-serif text-lg font-bold text-teal">Real Homestay Gallery & Media Manager</h4>
+                <p class="text-xs text-charcoal-muted">Add new real photos of Perch by the Sea or manage the 30+ verified photos.</p>
+              </div>
+              <button type="button" id="btn-reset-gallery" class="text-xs text-laterite hover:text-laterite-700 underline font-semibold flex items-center gap-1 self-start sm:self-auto">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset to Default Real Photos
+              </button>
+            </div>
+
+            <!-- Add New Real Photo Card -->
+            <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-200/80 space-y-4">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-teal flex items-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Add New Real Photo to Gallery
+              </h5>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                
+                <!-- Live Preview Thumbnail -->
+                <div class="sm:col-span-3">
+                  <div class="h-28 rounded-xl overflow-hidden bg-sand-200 border border-sand-300 flex items-center justify-center">
+                    <img id="admin-new-gallery-preview" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" class="w-full h-full object-cover">
+                  </div>
+                </div>
+
+                <!-- Inputs: File / URL / Category / Title -->
+                <div class="sm:col-span-9 space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-charcoal mb-1">Upload Image File (from device)</label>
+                      <input type="file" id="admin-new-gallery-file" accept="image/*" class="text-[11px] block w-full text-charcoal file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-teal file:text-white hover:file:bg-teal-700 cursor-pointer">
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-charcoal mb-1">Or Paste Image URL</label>
+                      <input type="text" id="admin-new-gallery-url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg border border-sand-300 text-xs bg-white">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-charcoal mb-1">Category</label>
+                      <select id="admin-new-gallery-cat" class="w-full px-3 py-1.5 rounded-lg border border-sand-300 text-xs bg-white font-medium">
+                        <option value="property">Property & Sea Views</option>
+                        <option value="room">Rooms & Suites</option>
+                        <option value="dining">Dining & Malabar Food</option>
+                        <option value="facility">Homestay & Garden</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-charcoal mb-1">Photo Title / Caption</label>
+                      <input type="text" id="admin-new-gallery-title" placeholder="e.g. Adikadalayi Sunset from Verandah" class="w-full px-3 py-1.5 rounded-lg border border-sand-300 text-xs bg-white">
+                    </div>
+                  </div>
+
+                  <div class="flex justify-end">
+                    <button type="button" id="btn-add-gallery-photo" class="py-2 px-5 rounded-xl bg-teal hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Photo to Public Gallery
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Existing Gallery Photos Grid in Admin -->
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-charcoal uppercase tracking-wider">
+                  Current Photos in Gallery (<span id="admin-gallery-count">0</span>)
+                </span>
+                <span class="text-[11px] text-charcoal-muted">Click Delete on any photo to remove from live site</span>
+              </div>
+              <div id="admin-gallery-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-96 overflow-y-auto p-2 bg-sand-50 rounded-2xl border border-sand-200">
+                <!-- Dynamically rendered by renderAdminGalleryList() -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 2: ROOM TARIFFS ================= -->
+        <div id="tab-tariffs" class="admin-tab-content hidden space-y-6">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-teal">Room Nightly Tariffs & Descriptions</h4>
+            <p class="text-xs text-charcoal-muted">Adjust base rates in INR (₹), guest capacities, and room features.</p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Room 1 -->
+            <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+              <h5 class="text-xs font-bold text-teal uppercase tracking-wider">Deluxe Double Room with Sea View</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Nightly Rate (₹)</label>
+                  <input type="number" id="admin-rate-oceanfront" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-sm bg-white font-bold text-charcoal">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Max Guests</label>
+                  <input type="number" id="admin-cap-oceanfront" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-sm bg-white font-medium text-charcoal">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Badge Text</label>
+                  <input type="text" id="admin-badge-oceanfront" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-charcoal-muted mb-1">Description</label>
+                <textarea id="admin-desc-oceanfront" rows="2" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white"></textarea>
+              </div>
+            </div>
+
+            <!-- Room 2 -->
+            <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+              <h5 class="text-xs font-bold text-teal uppercase tracking-wider">Sea Breeze Balcony Double Room</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Nightly Rate (₹)</label>
+                  <input type="number" id="admin-rate-seabreeze" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-sm bg-white font-bold text-charcoal">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Max Guests</label>
+                  <input type="number" id="admin-cap-seabreeze" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-sm bg-white font-medium text-charcoal">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Badge Text</label>
+                  <input type="text" id="admin-badge-seabreeze" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-charcoal-muted mb-1">Description</label>
+                <textarea id="admin-desc-seabreeze" rows="2" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white"></textarea>
+              </div>
+            </div>
+
+            <!-- Room 3 -->
+            <div class="p-4 rounded-2xl bg-sand-50 border border-sand-300 space-y-3">
+              <h5 class="text-xs font-bold text-teal uppercase tracking-wider">Beachside Garden Palm Room</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Nightly Rate (₹)</label>
+                  <input type="number" id="admin-rate-garden" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-sm bg-white font-bold text-charcoal">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Max Guests</label>
+                  <input type="number" id="admin-cap-garden" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-sm bg-white font-medium text-charcoal">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-charcoal-muted mb-1">Badge Text</label>
+                  <input type="text" id="admin-badge-garden" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-charcoal-muted mb-1">Description</label>
+                <textarea id="admin-desc-garden" rows="2" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" id="btn-save-tariffs" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i> Save Room Rates
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= TAB 3: DATE BLOCKER ================= -->
+        <div id="tab-calendar" class="admin-tab-content hidden space-y-6">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-teal">Block & Unblock Calendar Dates</h4>
+            <p class="text-xs text-charcoal-muted">Mark specific dates as booked for maintenance or offline bookings.</p>
+          </div>
+
+          <!-- Add Block Form -->
+          <div class="p-5 rounded-2xl bg-sand-50 border border-sand-300 space-y-3 max-w-lg">
+            <h5 class="text-xs font-bold text-charcoal uppercase tracking-wider">Block a Date</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-charcoal-muted mb-1">Select Room</label>
+                <select id="block-room-select" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white">
+                  <option value="oceanfront">Oceanfront Verandah Room</option>
+                  <option value="seabreeze">Sea Breeze Balcony Suite</option>
+                  <option value="garden">Beachside Garden Palm Room</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-charcoal-muted mb-1">Date to Block</label>
+                <input type="date" id="block-date-input" class="w-full px-3 py-2 rounded-xl border border-sand-300 text-xs bg-white">
+              </div>
+            </div>
+            <button type="button" id="btn-add-blocked-date" class="w-full py-2.5 px-4 rounded-xl bg-laterite hover:bg-laterite-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i> Block Date for Room
+            </button>
+          </div>
+
+          <!-- Active Blocked Dates List -->
+          <div class="space-y-4">
+            <h5 class="text-xs font-bold text-charcoal uppercase tracking-wider">Currently Blocked Dates</h5>
+            
+            <div class="space-y-3">
+              <div>
+                <span class="text-xs font-bold text-teal block mb-1.5">Oceanfront Verandah Room:</span>
+                <div id="blocked-chips-oceanfront" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div>
+                <span class="text-xs font-bold text-teal block mb-1.5">Sea Breeze Balcony Double Room:</span>
+                <div id="blocked-chips-seabreeze" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div>
+                <span class="text-xs font-bold text-teal block mb-1.5">Beachside Garden Palm Room:</span>
+                <div id="blocked-chips-garden" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 4: WHATSAPP INQUIRIES LOG ================= -->
+        <div id="tab-reservations" class="admin-tab-content hidden space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="font-serif text-lg font-bold text-teal">Guest WhatsApp Booking Inquiries</h4>
+              <p class="text-xs text-charcoal-muted">All booking requests initiated through the website.</p>
+            </div>
+            <button type="button" id="btn-clear-reservations" class="text-xs text-rose-600 hover:text-rose-800 font-semibold flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Log
+            </button>
+          </div>
+
+          <div class="border border-sand-300 rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-sand-100 border-b border-sand-300 text-charcoal font-bold">
+                <tr>
+                  <th class="p-3">Ref ID</th>
+                  <th class="p-3">Guest Name</th>
+                  <th class="p-3">Room</th>
+                  <th class="p-3">Dates & Nights</th>
+                  <th class="p-3">Est. Total</th>
+                  <th class="p-3">Contact</th>
+                  <th class="p-3">Requests</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reservations-tbody" class="divide-y divide-sand-200 bg-white">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= TAB 5: HOST SETTINGS ================= -->
+        <div id="tab-settings" class="admin-tab-content hidden space-y-6">
+          <div>
+            <h4 class="font-serif text-lg font-bold text-teal">Host Contact & Security Settings</h4>
+            <p class="text-xs text-charcoal-muted">Configure WhatsApp number, direct contact information, and portal password.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1">WhatsApp Number (For Guest Booking Messages) *</label>
+              <input type="text" id="admin-setting-whatsapp" placeholder="919495012345" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-xs bg-sand-50 font-mono font-bold text-emerald-700">
+              <span class="text-[10px] text-charcoal-muted block mt-1">Country code + 10 digits without '+' (e.g. 919495012345)</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1">Display Phone Number</label>
+              <input type="text" id="admin-setting-phone" placeholder="+91 94950 12345" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-xs bg-sand-50 font-medium">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1">Display Email</label>
+              <input type="email" id="admin-setting-email" placeholder="stay@perchbythesea.com" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-xs bg-sand-50 font-medium">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-charcoal mb-1">Update Admin Password</label>
+              <input type="password" id="admin-setting-password" placeholder="Leave blank to keep current" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-300 text-xs bg-sand-50">
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between border-t border-sand-200">
+            <button type="button" id="btn-factory-reset" class="px-4 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-colors">
+              Reset All to Defaults
+            </button>
+            <button type="button" id="btn-save-settings" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i> Save Settings
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FLOATING WHATSAPP CONCIERGE BUTTON ================= -->
+  <div class="fixed bottom-6 right-6 z-40 flex items-center gap-2 group pointer-events-none">
+    <div class="hidden sm:block bg-charcoal text-white text-xs py-1.5 px-3 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+      Chat with Perch Host on WhatsApp
+    </div>
+    <a 
+      href="https://wa.me/919495012345?text=Hello%20Perch%20by%20the%20Sea!%20I%20would%20like%20to%20inquire%20about%20staying%20at%20your%20Kannur%20homestay." 
+      target="_blank" 
+      class="pointer-events-auto w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all relative"
+      aria-label="Direct WhatsApp Concierge"
+    >
+      <span class="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-25"></span>
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+  </div>
+
+  <!-- ================= PRIVACY POLICY PAGE OVERLAY ================= -->
+  <div id="privacy-policy-modal" class="fixed inset-0 z-50 bg-[#FAF7F2] overflow-y-auto hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+      <div>
+        <button type="button" id="close-privacy-policy-btn" class="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:text-laterite transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Perch by the Sea
+        </button>
+      </div>
+      <div class="bg-white rounded-3xl border border-sand-300 shadow-sm p-6 sm:p-10 space-y-8">
+        <div class="border-b border-sand-200 pb-6 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal/10 text-teal text-xs font-semibold">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Guest Privacy & Data Protection
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Privacy Policy</h1>
+          <p class="text-sm text-charcoal-muted">Effective Date: November 2026 • Perch by the Sea, Adikadalayi, Kannur, Kerala</p>
+        </div>
+        <div class="space-y-6 text-sm sm:text-base text-charcoal-muted leading-relaxed">
+          <div class="space-y-2">
+            <h2 class="font-serif text-xl font-bold text-teal">1. Information We Collect</h2>
+            <p>When you inquire about a stay or submit a booking request on Perch by the Sea, we only collect the details you voluntarily share with us—such as your name, phone or WhatsApp number, email address, preferred check-in and check-out dates, room selection, and number of guests.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="font-serif text-xl font-bold text-teal">2. How We Use Your Information</h2>
+            <p>Your information is used strictly to confirm room availability, prepare for your arrival and Malabar breakfast preferences, coordinate local Kannur travel or airport pickup requests, and communicate important check-in details for your stay.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="font-serif text-xl font-bold text-teal">3. Direct WhatsApp Inquiries</h2>
+            <p>Choosing "Book on WhatsApp" or using the WhatsApp concierge opens a direct conversation with the host through WhatsApp. Any messages or booking details you send there are handled directly by the property host and are also subject to WhatsApp’s privacy policy.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="font-serif text-xl font-bold text-teal">4. Local Browser Storage</h2>
+            <p>This website uses your browser’s localStorage to remember your selected search dates, guest count, and host portal preferences so the page feels responsive. We do not use third-party advertising trackers or sell or rent guest data to marketers.</p>
+          </div>
+          <div class="space-y-2">
+            <h2 class="font-serif text-xl font-bold text-teal">5. Data Retention & Your Rights</h2>
+            <p>We retain reservation inquiry details only as long as needed to manage your stay and comply with local hospitality record-keeping requirements in Kerala, India. You may request to review, update, or delete your personal contact details at any time.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-sand-100 border border-sand-300 p-5 sm:p-6 space-y-2 text-sm text-charcoal-muted">
+          <h2 class="font-serif text-lg font-bold text-charcoal">6. Contact Us About Privacy</h2>
+          <p>For any privacy questions or data removal requests, contact us at <strong class="text-teal">stay@perchbythesea.com</strong> or WhatsApp <strong class="text-teal">+91 94950 12345</strong> (Adikadalayi Beach Road, Burnacherry, Kannur, Kerala 670007).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="admin-toast" class="fixed bottom-6 left-6 z-50 transform -translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal text-white text-xs px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-white/10">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Settings updated successfully!</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT ENGINE & LOGIC ================= -->
+  <script>
+    // --- 1. DEFAULT CONFIGURATION WITH 59 REAL PROPERTY PHOTOS ---
+    const DEFAULT_GALLERY = [
+    {
+        "id":  "photo-1",
+        "src":  "https://pix8.agoda.net/hotelImages/63999257/0/2e30e12f2c990937c7dc6e9fb1c34301.jpg?ce=0\u0026s=1024x768",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-2",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847291.jpg?k=6961f14bd723bdaeaa2b429a19d7ff6794c9ae633c015a87be5a18fb95dc3cb7\u0026o=",
+        "alt":  "Perch by the Sea - Beachfront Exterior \u0026 Verandah",
+        "category":  "facility",
+        "title":  "Perch by the Sea - Beachfront Exterior \u0026 Verandah"
+    },
+    {
+        "id":  "photo-3",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847282.jpg?k=09b400ab8eca7b8401bb841a323bf7a9cd92b806f68253f831b7ef802d6f87bb\u0026o=",
+        "alt":  "Verandah Sit-out Overlooking the Waves",
+        "category":  "facility",
+        "title":  "Verandah Sit-out Overlooking the Waves"
+    },
+    {
+        "id":  "photo-4",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/521961836.jpg?k=0333e7edf54c55dc439aeba3aae154b0ef97a0edcc42083b64b7a4a76c0bd117\u0026o=",
+        "alt":  "Lush Tropical Palm Grove Garden",
+        "category":  "facility",
+        "title":  "Lush Tropical Palm Grove Garden"
+    },
+    {
+        "id":  "photo-5",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896520.jpg?k=ec8d5d02499b33573dc9b4bf30d87d8615a44478c21b8420c36010ed198482dc\u0026o=",
+        "alt":  "Golden Sunset over the Arabian Sea",
+        "category":  "property",
+        "title":  "Golden Sunset over the Arabian Sea"
+    },
+    {
+        "id":  "photo-6",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929618470.jpg?k=9365bc1bc9e4d580c283fe36b3efff35e3b355aa76482498f7bd76559fbed25f\u0026o=",
+        "alt":  "Sea Breeze Suite - Double Bed \u0026 Seating",
+        "category":  "room",
+        "title":  "Sea Breeze Suite - Double Bed \u0026 Seating"
+    },
+    {
+        "id":  "photo-7",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/941406497.jpg?k=4720a607608d4fb6a663fbf1f4265e93398f05a740aa3ba3410e783649137783\u0026o=",
+        "alt":  "Garden Palm Room - Double Bed with Garden View",
+        "category":  "room",
+        "title":  "Garden Palm Room - Double Bed with Garden View"
+    },
+    {
+        "id":  "photo-8",
+        "src":  "https://pix8.agoda.net/hotelImages/63999257/0/b01e57f4b5a6d1434474b71c82342b68.jpg?ce=0\u0026s=1024x768",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-9",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/521961487.jpg?k=40e3b552bf97e4512b7a1693ce6448c99147fd08033b80732d48d8eb71fc4606\u0026o=",
+        "alt":  "Panoramic Adikadalayi Beach View",
+        "category":  "property",
+        "title":  "Panoramic Adikadalayi Beach View"
+    },
+    {
+        "id":  "photo-10",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929618014.jpg?k=767b1cf862197065e0565cddef00b1d803ebf3b422955275b072bcb6747e3f39\u0026o=",
+        "alt":  "Oceanfront Verandah Room - Sea View Bed",
+        "category":  "room",
+        "title":  "Oceanfront Verandah Room - Sea View Bed"
+    },
+    {
+        "id":  "photo-11",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/785235634.jpg?k=11fdeb3e778525644466bb1bc2c57395a31fdc8f929a99c85b15c2ce693da238\u0026o=",
+        "alt":  "Direct Beach Gate \u0026 Private Path to Sand",
+        "category":  "facility",
+        "title":  "Direct Beach Gate \u0026 Private Path to Sand"
+    },
+    {
+        "id":  "photo-12",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847276.jpg?k=d758cd24a9b56e51642eadc4ae2568501c19803d0229997e21d64197a51e0d00\u0026o=",
+        "alt":  "Relaxing Hammocks Under Palm Shade",
+        "category":  "facility",
+        "title":  "Relaxing Hammocks Under Palm Shade"
+    },
+    {
+        "id":  "photo-13",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/785235652.jpg?k=b74f0d301033ee397a1928bd995fa9f83ad0c0fb3b8a1a0722857d0b6a7f4ed8\u0026o=",
+        "alt":  "Gentle Evening Waves on Kannur Shore",
+        "category":  "property",
+        "title":  "Gentle Evening Waves on Kannur Shore"
+    },
+    {
+        "id":  "photo-14",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/354659926.jpg?k=4cfe8e118dd4deab6427cfdb464c8769b81ef41ff49e634a99a1f63502d23af1\u0026o=",
+        "alt":  "Coastline Sunset from Homestay Balcony",
+        "category":  "property",
+        "title":  "Coastline Sunset from Homestay Balcony"
+    },
+    {
+        "id":  "photo-15",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896768.jpg?k=4639ddad607cfae571c6473c18977bfa94de399ed3574ed2f94795dd73afaacf\u0026o=",
+        "alt":  "Cozy Bedroom with Clean White Linens",
+        "category":  "room",
+        "title":  "Cozy Bedroom with Clean White Linens"
+    },
+    {
+        "id":  "photo-16",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362576090.jpg?k=d26f8425608017d90d89e947689a13395941af2477c043b5a18de9f6533732ff\u0026o=",
+        "alt":  "Pristine Beach Sands Just Outside the Gate",
+        "category":  "property",
+        "title":  "Pristine Beach Sands Just Outside the Gate"
+    },
+    {
+        "id":  "photo-17",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/785235639.jpg?k=f0ac16db08b39084ac81b56b5b903d815e248184b658907224b61d3956346f01\u0026o=",
+        "alt":  "Quiet Homestay Courtyard \u0026 Greenery",
+        "category":  "facility",
+        "title":  "Quiet Homestay Courtyard \u0026 Greenery"
+    },
+    {
+        "id":  "photo-18",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929616154.jpg?k=1d31cb1c9358c26ead3a305e5a0d48665a05441bf3219852f7df93bc1dbdd1c5\u0026o=",
+        "alt":  "Bright \u0026 Airy Oceanfront Bedroom",
+        "category":  "room",
+        "title":  "Bright \u0026 Airy Oceanfront Bedroom"
+    },
+    {
+        "id":  "photo-19",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/787203588.jpg?k=68f84967a5aaad1e90ad3c07c5eaef242be60e5701e97338db23fe3cbc70ec6a\u0026o=",
+        "alt":  "Peaceful Morning Sea Horizon",
+        "category":  "property",
+        "title":  "Peaceful Morning Sea Horizon"
+    },
+    {
+        "id":  "photo-20",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/787203675.jpg?k=b9d4bfca7df5dafedf33a7b1ba5ea3b2ff42029c9e9fe48b4609ec86303bfc71\u0026o=",
+        "alt":  "Swaying Coconut Palms along the Beach",
+        "category":  "property",
+        "title":  "Swaying Coconut Palms along the Beach"
+    },
+    {
+        "id":  "photo-21",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/785235635.jpg?k=9d58abf75e947087b0f8b9a7164d79c398c2e02b692946ee2c891655917bc63e\u0026o=",
+        "alt":  "Comfortable Air-Conditioned Suite Interior",
+        "category":  "room",
+        "title":  "Comfortable Air-Conditioned Suite Interior"
+    },
+    {
+        "id":  "photo-22",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929617048.jpg?k=ea0c24aa365dab168b7cb692ac4116ff5db0da19a118e34a13cb2636d9e775fb\u0026o=",
+        "alt":  "Traditional Wooden Furnishings \u0026 Seating",
+        "category":  "room",
+        "title":  "Traditional Wooden Furnishings \u0026 Seating"
+    },
+    {
+        "id":  "photo-23",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/790501599.jpg?k=2fd48ce2157cbb25b715a46f5ddab122c24246b44f28eb3ed973ed6996f581fd\u0026o=",
+        "alt":  "Traditional Kerala Coastal Architecture",
+        "category":  "facility",
+        "title":  "Traditional Kerala Coastal Architecture"
+    },
+    {
+        "id":  "photo-24",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/941406528.jpg?k=3413f04bb3b0e5c75ecd6eae730d57b9b9afb1e54494514cea89745c8d855556\u0026o=",
+        "alt":  "Spacious Tiled Bedroom with Ocean Breeze",
+        "category":  "room",
+        "title":  "Spacious Tiled Bedroom with Ocean Breeze"
+    },
+    {
+        "id":  "photo-25",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/787203757.jpg?k=52c372ae3f24ddf58fcc88f917eac6b42206b133ceb5f0771076eb84d0cc6125\u0026o=",
+        "alt":  "Garden Sit-out \u0026 Shaded Reading Corner",
+        "category":  "facility",
+        "title":  "Garden Sit-out \u0026 Shaded Reading Corner"
+    },
+    {
+        "id":  "photo-26",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896156.jpg?k=f2b36a694d98a801a2e687fffef1d772d98e8599cd018cd0755fd71d75e3925e\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-27",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362812345.jpg?k=200c4d25fc6acce3c0c5ff63d7c9b05af0f8e8f057ab5976921ff42779f84f7f\u0026o=",
+        "alt":  "Oceanfront Dining Verandah \u0026 Cane Chairs",
+        "category":  "facility",
+        "title":  "Oceanfront Dining Verandah \u0026 Cane Chairs"
+    },
+    {
+        "id":  "photo-28",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929616674.jpg?k=ae5d7ebe4577d8ae23c1f101933a5edc2faf4638eed8e0cf23e8ba6d3d639343\u0026o=",
+        "alt":  "Clean Ensuite Bathroom with Modern Fittings",
+        "category":  "room",
+        "title":  "Clean Ensuite Bathroom with Modern Fittings"
+    },
+    {
+        "id":  "photo-29",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/354659898.jpg?k=74e4545a011a006b2791e9e9e524ae78b439dd2136318703140fb52aaa58b69f\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-30",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362575322.jpg?k=b3ffeebddb85c33afc06b9e25d1a78906ebfc9a1b72e46cb60e08315b21e5ddd\u0026o=",
+        "alt":  "Arabian Sea Shoreline \u0026 Ocean Views",
+        "category":  "property",
+        "title":  "Arabian Sea Shoreline \u0026 Ocean Views"
+    },
+    {
+        "id":  "photo-31",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/785235637.jpg?k=6fc09174b90bb1e08c69d3d96e9fa6f6707f501fc9d7ece0a0901c8869017015\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-32",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/355740976.jpg?k=09a17b3dd21abecd19d2cdef5ad8de35e0f8c1243d46225d2e9a789e3a8527a8\u0026o=",
+        "alt":  "Homestay Facade \u0026 Palm Trees",
+        "category":  "facility",
+        "title":  "Homestay Facade \u0026 Palm Trees"
+    },
+    {
+        "id":  "photo-33",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362812146.jpg?k=9e593548d6e6aa697c6090150307e1f4c78a915ba581b7ed5a0fee09a7d875fb\u0026o=",
+        "alt":  "Open-Air Breakfast Table with Sea View",
+        "category":  "dining",
+        "title":  "Open-Air Breakfast Table with Sea View"
+    },
+    {
+        "id":  "photo-34",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362576115.jpg?k=038334bba3615c0524c60d3831b37a4355f82450569b2aa295669b2a387c6d32\u0026o=",
+        "alt":  "Morning Tea Corner with Sea Horizon",
+        "category":  "facility",
+        "title":  "Morning Tea Corner with Sea Horizon"
+    },
+    {
+        "id":  "photo-35",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847274.jpg?k=6b5ce77f7977b69011e89ee5ecea9b17ce997afeedf4139b5d1fa1dd89d4d135\u0026o=",
+        "alt":  "Fresh Homemade Kerala Breakfast Feast",
+        "category":  "dining",
+        "title":  "Fresh Homemade Kerala Breakfast Feast"
+    },
+    {
+        "id":  "photo-36",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/355723298.jpg?k=eec1176be1de45960cac9093e76720c97dfd44272e049d47575697cea4964d20\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-37",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847279.jpg?k=9cfc48c29a239d34935e95dd0afd8e9a03ce5ed0c8e150c9cbb1087168fb9e23\u0026o=",
+        "alt":  "Comfortable Bedroom \u0026 Sea View Interior",
+        "category":  "room",
+        "title":  "Comfortable Bedroom \u0026 Sea View Interior"
+    },
+    {
+        "id":  "photo-38",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/355741341.jpg?k=e010d5ccbf017840f9e772da438f4988cdae3b568da93f525614f19f6e67fdf2\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-39",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362576735.jpg?k=2f297c3151419b29a40cde73d752217bba50e23662b2968e06a6f96acc285509\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-40",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362575825.jpg?k=b0483f290ec8a6ef5c200a412ad42c2d12798ca6e67aab70bd51da68e162a906\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-41",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/374274401.jpg?k=149956739125955854c23a10e0a63b6d41e546de8b08bb8c0d81caee8993b8aa\u0026o=",
+        "alt":  "Seasonal Tropical Fruits \u0026 Kannur Filter Coffee",
+        "category":  "dining",
+        "title":  "Seasonal Tropical Fruits \u0026 Kannur Filter Coffee"
+    },
+    {
+        "id":  "photo-42",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362581055.jpg?k=b7ea0e5888623ae69237d6ac2e4de8fa30df8d7ab44e0eea90b7cefbaca50837\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-43",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/364526074.jpg?k=d7bdad4ec0bdec2080ffa14b340bce774df82a3e3b9856b8dd6d54614aaf2d33\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-44",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/374274403.jpg?k=f3d334ecdee5450cb680e68e62b6c81388c5c0b8ce313a0d012a3de19695be42\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-45",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896663.jpg?k=c64c3eb0d4280d769eb69c81dd78198a48174a285731556ab4d14a8d399ca2c5\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-46",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/353110949.jpg?k=e7050114ce01d48f805b11896ab44ad0c2fccfe100909500d1d91b0dbf3afe52\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-47",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/364526086.jpg?k=778aa75573aa50ad08204eace3a71ca3b5e97f6a13b21490b8298ce330db73c0\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-48",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/363131199.jpg?k=7c02e0f8ee4174bf239524f4fd1f63e9326394c1b4beda147079ca9a78475e90\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-49",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/355741046.jpg?k=2dc751bec76ea297ff32e7f579ba23afdf4eaefe87915d104073dfb232451414\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-50",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362576262.jpg?k=8af8578f94f68d99c9dbb90909f81ceb91e4f7dc3b0915c88ebc3e5ddf0af819\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-51",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362574667.jpg?k=3dd362755f313a1e05ff6262eca8a31e91b2f308a02b1b5f0ac230b63f184ce3\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-52",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362575177.jpg?k=450641c87cca8e79279c95bdff3641111f2e69fa92b8076f558aedb4222b464d\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-53",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362576220.jpg?k=93bc50bd7f3efd14af266cc7389cc7fb8d4c69f1492f602b6309999246fcd909\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-54",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362575954.jpg?k=8813fb2a63f492bfecb72a18a4fc28222b3914a4d4fa33389e94ea7a1c01476a\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-55",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362576607.jpg?k=8f96cc66c863e71405e61c0b56eaae37ea70d6526186ca880543a2e7e9307f58\u0026o=",
+        "alt":  "Homestay Verandah \u0026 Garden Walkways",
+        "category":  "facility",
+        "title":  "Homestay Verandah \u0026 Garden Walkways"
+    },
+    {
+        "id":  "photo-56",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/355741859.jpg?k=82464033e4a98dfd2505a100caf906e9def7d080aada29402e3830d1ac3028aa\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-57",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/364526095.jpg?k=ec3156cf0ba3c7807610093ccbc5006f3ecf04afadcca1bc9f2fc2b5e746dbd5\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-58",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362812251.jpg?k=5438e46bc425e56711247b607e9136d1feb66a8f760a06a9a5eedd0f7e736990\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    },
+    {
+        "id":  "photo-59",
+        "src":  "https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/362575401.jpg?k=a88b5541ba91d7da449f5d3304f4f9dd089e445fbc1751259cce505d5861094c\u0026o=",
+        "alt":  "Authentic Malabar Breakfast \u0026 Dining",
+        "category":  "dining",
+        "title":  "Authentic Malabar Breakfast \u0026 Dining"
+    }
+]
+;
+
+    const DEFAULT_CONFIG = {
+      credentials: {
+        username: 'admin',
+        password: 'perch2026'
+      },
+      settings: {
+        whatsapp: '919495012345',
+        phone: '+91 94950 12345',
+        email: 'stay@perchbythesea.com',
+        address: 'Adikadalayi Beach Road, Burnacherry, Kannur, Kerala 670007, India'
+      },
+      media: {
+        hero: 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847291.jpg?k=6961f14bd723bdaeaa2b429a19d7ff6794c9ae633c015a87be5a18fb95dc3cb7&o=',
+        story: 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352847282.jpg?k=09b400ab8eca7b8401bb841a323bf7a9cd92b806f68253f831b7ef802d6f87bb&o=',
+        room_oceanfront: 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/352896768.jpg?k=4639ddad607cfae571c6473c18977bfa94de399ed3574ed2f94795dd73afaacf&o=',
+        room_seabreeze: 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/929618470.jpg?k=9365bc1bc9e4d580c283fe36b3efff35e3b355aa76482498f7bd76559fbed25f&o=',
+        room_garden: 'https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/941406497.jpg?k=4720a607608d4fb6a663fbf1f4265e93398f05a740aa3ba3410e783649137783&o='
+      },
+      rooms: {
+        oceanfront: {
+          id: 'oceanfront',
+          name: 'Deluxe Double Room with Sea View',
+          rate: 4500,
+          capacity: 2,
+          badge: 'Sea View • Ground Floor Verandah',
+          desc: 'Direct Arabian Sea panorama, comfortable king double bed, private ensuite bathroom, cool tiled floors, and soothing sound of rolling waves 24/7.',
+          bookedDates: ['2026-11-28', '2026-11-29', '2026-12-05', '2026-12-06', '2026-12-24', '2026-12-25']
+        },
+        seabreeze: {
+          id: 'seabreeze',
+          name: 'Sea Breeze Balcony Double Room',
+          rate: 5200,
+          capacity: 2,
+          badge: 'Upper Level • Private Balcony',
+          desc: 'Upper-floor room with private balcony overlooking the Arabian Sea horizon. Features comfortable double bed, dedicated wooden work desk, and artisan bath.',
+          bookedDates: ['2026-11-30', '2026-12-01', '2026-12-10', '2026-12-11', '2026-12-31', '2027-01-01']
+        },
+        garden: {
+          id: 'garden',
+          name: 'Beachside Garden Palm Room',
+          rate: 3800,
+          capacity: 2,
+          badge: 'Ground Floor • Palm Terrace',
+          desc: 'Peaceful room nestled close to coconut palms with covered shaded patio. Direct steps to the beach gate, air-conditioned comfort, and tranquil ocean breezes.',
+          bookedDates: ['2026-12-02', '2026-12-03', '2026-12-18', '2026-12-19']
+        }
+      },
+      reservations: [
+        {
+          ref: 'PBS-2026-942',
+          name: 'Rahul Sharma',
+          phone: '+91 98450 12345',
+          email: 'rahul.s@example.com',
+          roomId: 'oceanfront',
+          roomName: 'Deluxe Double Room with Sea View',
+          dates: '2026-12-05 to 2026-12-07',
+          nights: 2,
+          guests: 2,
+          total: 10080,
+          notes: 'Ground floor room requested. Interested in Theyyam schedule.'
+        }
+      ],
+      gallery: DEFAULT_GALLERY
+    };
+
+    // --- 2. LOCAL STORAGE INITIALIZATION ---
+    const STORE_KEY = 'perch_by_the_sea_store_v2';
+    function loadStore() {
+      try {
+        const stored = localStorage.getItem(STORE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (!parsed.gallery || parsed.gallery.length === 0) {
+            parsed.gallery = DEFAULT_GALLERY;
+          }
+          return parsed;
+        }
+      } catch (e) {
+        console.warn('LocalStorage read error, using default config:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function saveStore(store) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+    }
+
+    let siteStore = loadStore();
+
+    // --- 3. APPLICATION STATE ---
+    const searchState = {
+      checkin: '',
+      checkout: '',
+      guests: '2',
+      nights: 2,
+      activeRoomId: 'oceanfront',
+      calendarRoomId: 'oceanfront',
+      calendarYear: 2026,
+      calendarMonth: 11, // December (0-indexed: 11 is Dec)
+      currentGalleryCategory: 'all',
+      activeLightboxIndex: 0,
+      currentLightboxList: [],
+      isAdminLoggedIn: sessionStorage.getItem('perch_is_admin') === 'true'
+    };
+
+    // --- 4. DATE HELPER UTILITIES ---
+    function formatLocalDate(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseLocalDate(str) {
+      const parts = str.split('-');
+      return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    }
+
+    function initializeDefaultDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      const twoNightsLater = new Date(today);
+      twoNightsLater.setDate(today.getDate() + 3);
+
+      searchState.checkin = formatLocalDate(tomorrow);
+      searchState.checkout = formatLocalDate(twoNightsLater);
+
+      const inInput = document.getElementById('search-checkin');
+      const outInput = document.getElementById('search-checkout');
+      if (inInput) inInput.value = searchState.checkin;
+      if (outInput) outInput.value = searchState.checkout;
+
+      // Set calendar viewing month to match checkin
+      searchState.calendarYear = tomorrow.getFullYear();
+      searchState.calendarMonth = tomorrow.getMonth();
+    }
+
+    // --- 5. DOM DATA SYNC & DISPLAY ---
+    function applySiteDataToDOM() {
+      // Main photos
+      const heroImg = document.getElementById('hero-bg-img');
+      if (heroImg) heroImg.src = siteStore.media.hero;
+
+      const storyImg = document.getElementById('story-main-img');
+      if (storyImg) storyImg.src = siteStore.media.story;
+
+      // Room photos & descriptions
+      ['oceanfront', 'seabreeze', 'garden'].forEach(roomId => {
+        const room = siteStore.rooms[roomId];
+        if (!room) return;
+
+        const imgEl = document.getElementById(`room-img-${roomId}`);
+        if (imgEl && siteStore.media[`room_${roomId}`]) {
+          imgEl.src = siteStore.media[`room_${roomId}`];
+        }
+
+        const nameEl = document.getElementById(`room-name-${roomId}`);
+        if (nameEl) nameEl.textContent = room.name;
+
+        const descEl = document.getElementById(`room-desc-${roomId}`);
+        if (descEl) descEl.textContent = room.desc;
+
+        const badgeEl = document.getElementById(`room-badge-${roomId}`);
+        if (badgeEl) badgeEl.textContent = room.badge;
+
+        const rateEl = document.getElementById(`room-rate-${roomId}`);
+        if (rateEl) rateEl.textContent = `₹${room.rate.toLocaleString('en-IN')}`;
+      });
+
+      // Contact details
+      const hostWa = siteStore.settings.whatsapp || '919495012345';
+      const waLinks = [
+        document.getElementById('nav-whatsapp-link'),
+        document.getElementById('mobile-drawer-whatsapp')
+      ];
+      waLinks.forEach(link => {
+        if (link) link.href = `https://wa.me/${hostWa}`;
+      });
+
+      const phoneEl = document.getElementById('contact-phone-text');
+      if (phoneEl) phoneEl.textContent = siteStore.settings.phone || '+91 94950 12345';
+
+      const emailEl = document.getElementById('contact-email-text');
+      if (emailEl) emailEl.textContent = siteStore.settings.email || 'stay@perchbythesea.com';
+
+      const addrEl = document.getElementById('contact-address-text');
+      if (addrEl) addrEl.textContent = siteStore.settings.address || 'Adikadalayi Beach Road, Burnacherry, Kannur, Kerala 670007';
+
+      // Gallery count
+      const countAll = document.getElementById('gallery-count-all');
+      if (countAll) countAll.textContent = siteStore.gallery ? siteStore.gallery.length : 0;
+    }
+
+    // --- 6. AVAILABILITY & PRICE CALCULATION ENGINE ---
+    function isRoomBookedForRange(roomId, checkinStr, checkoutStr) {
+      const room = siteStore.rooms[roomId];
+      if (!room || !room.bookedDates || room.bookedDates.length === 0) return false;
+
+      const inDate = parseLocalDate(checkinStr);
+      const outDate = parseLocalDate(checkoutStr);
+      const cur = new Date(inDate);
+
+      while (cur < outDate) {
+        const curStr = formatLocalDate(cur);
+        if (room.bookedDates.includes(curStr)) {
+          return true;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return false;
+    }
+
+    function calculateStayAndUpdate() {
+      const inVal = document.getElementById('search-checkin').value;
+      const outVal = document.getElementById('search-checkout').value;
+      const guestsVal = document.getElementById('search-guests').value;
+
+      if (!inVal || !outVal) return;
+
+      const inDate = parseLocalDate(inVal);
+      const outDate = parseLocalDate(outVal);
+
+      if (outDate <= inDate) {
+        const adjustedOut = new Date(inDate);
+        adjustedOut.setDate(inDate.getDate() + 1);
+        searchState.checkout = formatLocalDate(adjustedOut);
+        document.getElementById('search-checkout').value = searchState.checkout;
+      } else {
+        searchState.checkout = outVal;
+      }
+      searchState.checkin = inVal;
+      searchState.guests = guestsVal;
+
+      const diffMs = parseLocalDate(searchState.checkout) - parseLocalDate(searchState.checkin);
+      searchState.nights = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)));
+
+      // Update Tickers & Summaries
+      const nightsLabel = `${searchState.nights} Night${searchState.nights > 1 ? 's' : ''}`;
+      const nightsInd = document.getElementById('nights-indicator');
+      if (nightsInd) {
+        nightsInd.textContent = `${nightsLabel} selected • Live Tariffs in INR (₹)`;
+      }
+
+      const staySummary = document.getElementById('stay-summary-text');
+      if (staySummary) {
+        staySummary.textContent = `${searchState.checkin} to ${searchState.checkout} (${nightsLabel})`;
+      }
+
+      // Update Room Cards Tariffs & Availability Status
+      ['oceanfront', 'seabreeze', 'garden'].forEach(roomId => {
+        const room = siteStore.rooms[roomId];
+        if (!room) return;
+
+        const totalTariff = room.rate * searchState.nights;
+        const totalEl = document.getElementById(`room-total-${roomId}`);
+        if (totalEl) {
+          totalEl.textContent = `₹${totalTariff.toLocaleString('en-IN')} for ${nightsLabel}`;
+        }
+
+        const isBooked = isRoomBookedForRange(roomId, searchState.checkin, searchState.checkout);
+        const statusBadge = document.getElementById(`room-status-${roomId}`);
+        const roomCard = document.querySelector(`.room-card[data-room-id="${roomId}"]`);
+        const btnWa = roomCard ? roomCard.querySelector('.btn-room-whatsapp') : null;
+
+        if (statusBadge) {
+          if (isBooked) {
+            statusBadge.className = 'room-status-badge absolute top-4 right-4 bg-rose-700/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm';
+            statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white"></span> Dates Unavailable`;
+            if (btnWa) {
+              btnWa.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+              btnWa.classList.add('bg-sand-400', 'hover:bg-sand-500');
+              btnWa.innerHTML = `<i data-lucide="calendar-x" class="w-4 h-4"></i><span>Dates Booked • Inquire on WhatsApp</span>`;
+            }
+          } else {
+            statusBadge.className = 'room-status-badge absolute top-4 right-4 bg-emerald-600/95 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm';
+            statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Available`;
+            if (btnWa) {
+              btnWa.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+              btnWa.classList.remove('bg-sand-400', 'hover:bg-sand-500');
+              btnWa.innerHTML = `<i data-lucide="message-circle" class="w-4 h-4"></i><span>Book on WhatsApp</span><i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>`;
+            }
+          }
+        }
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- 7. MONTHLY AVAILABILITY CALENDAR WIDGET ---
+    function renderCalendar() {
+      const year = searchState.calendarYear;
+      const month = searchState.calendarMonth;
+      const roomId = searchState.calendarRoomId;
+      const room = siteStore.rooms[roomId];
+
+      const monthTitle = document.getElementById('cal-month-title');
+      const grid = document.getElementById('calendar-days-grid');
+      if (!monthTitle || !grid) return;
+
+      const dateObj = new Date(year, month, 1);
+      monthTitle.textContent = dateObj.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      grid.innerHTML = '';
+
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const lastDayDate = new Date(year, month + 1, 0).getDate();
+
+      // Empty padding cells for start of month
+      for (let i = 0; i < firstDayIndex; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'h-10';
+        grid.appendChild(empty);
+      }
+
+      // Days of the month
+      for (let day = 1; day <= lastDayDate; day++) {
+        const cellDate = new Date(year, month, day);
+        const cellStr = formatLocalDate(cellDate);
+        const isBooked = room && room.bookedDates && room.bookedDates.includes(cellStr);
+        const isSelectedCheckin = cellStr === searchState.checkin;
+        const isSelectedCheckout = cellStr === searchState.checkout;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'h-10 rounded-xl flex flex-col items-center justify-center font-semibold transition-all relative';
+
+        if (isBooked) {
+          cell.className += ' date-booked text-gray-400 bg-gray-100 cursor-not-allowed';
+          cell.innerHTML = `<span>${day}</span>`;
+          cell.disabled = true;
+        } else if (isSelectedCheckin || isSelectedCheckout) {
+          cell.className += ' bg-teal text-white shadow-md ring-2 ring-teal-600 scale-105';
+          cell.innerHTML = `<span>${day}</span><span class="w-1 h-1 rounded-full bg-amber-300 mt-0.5"></span>`;
+        } else {
+          cell.className += ' bg-teal-50/70 text-teal hover:bg-teal hover:text-white cursor-pointer';
+          cell.innerHTML = `<span>${day}</span><span class="w-1 h-1 rounded-full bg-emerald-500 mt-0.5"></span>`;
+          
+          cell.addEventListener('click', () => {
+            document.getElementById('search-checkin').value = cellStr;
+            const nextDay = new Date(cellDate);
+            nextDay.setDate(cellDate.getDate() + searchState.nights);
+            document.getElementById('search-checkout').value = formatLocalDate(nextDay);
+
+            calculateStayAndUpdate();
+            renderCalendar();
+
+            // Smooth scroll to rooms to view rates
+            const roomsSection = document.getElementById('rooms');
+            if (roomsSection) {
+              roomsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`Check-in set to ${cellStr}`);
+          });
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+
+    // --- 8. PHOTO GALLERY & FULLSCREEN LIGHTBOX ENGINE ---
+    function getCategoryLabel(cat) {
+      switch (cat) {
+        case 'property': return 'Sea Views & Beach';
+        case 'room': return 'Rooms & Suites';
+        case 'dining': return 'Dining & Food';
+        case 'facility': return 'Homestay & Garden';
+        default: return 'Perch by the Sea';
+      }
+    }
+
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryGrid');
+      if (!grid) return;
+
+      searchState.currentGalleryCategory = filter;
+      const list = filter === 'all' 
+        ? siteStore.gallery 
+        : siteStore.gallery.filter(item => item.category === filter);
+
+      searchState.currentLightboxList = list;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-charcoal-muted">
+            <i data-lucide="image-off" class="w-8 h-8 mx-auto text-sand-400 mb-2"></i>
+            <p class="text-sm">No photos found in this category.</p>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = list.map((photo, idx) => `
+        <div 
+          class="group relative rounded-2xl overflow-hidden bg-sand-200 border border-sand-300/80 shadow-sm hover:shadow-xl transition-all cursor-pointer aspect-[4/3]"
+          onclick="openLightbox(${idx})"
+        >
+          <img 
+            src="${photo.src}" 
+            alt="${photo.alt || photo.title}" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80'"
+            loading="lazy"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-teal-950/85 via-teal-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
+            <span class="self-start text-[10px] font-bold uppercase tracking-wider text-white bg-teal/90 px-2.5 py-1 rounded-full backdrop-blur-md">
+              ${getCategoryLabel(photo.category)}
+            </span>
+            <div class="space-y-1">
+              <p class="text-xs sm:text-sm font-semibold text-white leading-tight">${photo.title}</p>
+              <span class="text-[10px] text-sand-300 flex items-center gap-1">
+                <i data-lucide="maximize-2" class="w-3 h-3"></i> View Fullscreen
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function filterGallery(category) {
+      document.querySelectorAll('.gallery-tab').forEach(tab => {
+        if (tab.dataset.category === category) {
+          tab.className = 'gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-teal text-white shadow-sm';
+        } else {
+          tab.className = 'gallery-tab px-4 py-2 rounded-full text-xs font-bold transition-all bg-sand-200 text-charcoal hover:bg-sand-300';
+        }
+      });
+      renderGallery(category);
+    }
+
+    function openLightbox(index) {
+      const list = searchState.currentLightboxList;
+      if (!list || list.length === 0 || index < 0 || index >= list.length) return;
+
+      searchState.activeLightboxIndex = index;
+      const photo = list[index];
+
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const title = document.getElementById('lightboxTitle');
+      const cat = document.getElementById('lightboxCategory');
+      const counter = document.getElementById('lightboxCounter');
+
+      img.src = photo.src;
+      img.alt = photo.title;
+      title.textContent = photo.title;
+      cat.textContent = getCategoryLabel(photo.category);
+      counter.textContent = `${index + 1} / ${list.length}`;
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function nextLightbox() {
+      const list = searchState.currentLightboxList;
+      if (!list || list.length <= 1) return;
+      let nextIndex = searchState.activeLightboxIndex + 1;
+      if (nextIndex >= list.length) nextIndex = 0;
+      openLightbox(nextIndex);
+    }
+
+    function prevLightbox() {
+      const list = searchState.currentLightboxList;
+      if (!list || list.length <= 1) return;
+      let prevIndex = searchState.activeLightboxIndex - 1;
+      if (prevIndex < 0) prevIndex = list.length - 1;
+      openLightbox(prevIndex);
+    }
+
+    // --- 9. WHATSAPP BOOKING DRAWER & BILLING ENGINE ---
+    function calculateCurrentBill() {
+      const room = siteStore.rooms[searchState.activeRoomId] || siteStore.rooms.oceanfront;
+      const nights = searchState.nights || 2;
+      const guests = parseInt(searchState.guests, 10) || 2;
+
+      const roomTariff = room.rate * nights;
+      const pickupAddon = document.getElementById('addon-pickup').checked ? 1200 : 0;
+      const dinnerAddon = document.getElementById('addon-dinner').checked ? (850 * guests) : 0;
+
+      const subtotal = roomTariff + pickupAddon + dinnerAddon;
+      const gst = Math.round(subtotal * 0.12);
+      const grandTotal = subtotal + gst;
+
+      return {
+        roomTariff,
+        pickupAddon,
+        dinnerAddon,
+        gst,
+        grandTotal,
+        nights,
+        guests,
+        room
+      };
+    }
+
+    function updateWhatsAppBillCalculation() {
+      const bill = calculateCurrentBill();
+
+      document.getElementById('bill-room-label').textContent = `Room Tariff (₹${bill.room.rate.toLocaleString('en-IN')} × ${bill.nights} night${bill.nights > 1 ? 's' : ''})`;
+      document.getElementById('bill-room-amount').textContent = `₹${bill.roomTariff.toLocaleString('en-IN')}`;
+
+      const pickupRow = document.getElementById('bill-pickup-row');
+      if (bill.pickupAddon > 0) {
+        pickupRow.classList.remove('hidden');
+      } else {
+        pickupRow.classList.add('hidden');
+      }
+
+      const dinnerRow = document.getElementById('bill-dinner-row');
+      if (bill.dinnerAddon > 0) {
+        dinnerRow.classList.remove('hidden');
+        document.getElementById('bill-dinner-label').textContent = `Malabar Seafood Dinner (${bill.guests} guests)`;
+        document.getElementById('bill-dinner-amount').textContent = `₹${bill.dinnerAddon.toLocaleString('en-IN')}`;
+      } else {
+        dinnerRow.classList.add('hidden');
+      }
+
+      document.getElementById('bill-tax-amount').textContent = `₹${bill.gst.toLocaleString('en-IN')}`;
+      document.getElementById('bill-total-amount').textContent = `₹${bill.grandTotal.toLocaleString('en-IN')}`;
+    }
+
+    function openWhatsAppBookingModal(roomId) {
+      searchState.activeRoomId = roomId;
+      const room = siteStore.rooms[roomId] || siteStore.rooms.oceanfront;
+      const guestsCount = parseInt(searchState.guests, 10) || 2;
+
+      document.getElementById('modal-room-title').textContent = room.name;
+      document.getElementById('modal-room-rate').textContent = `₹${room.rate.toLocaleString('en-IN')} / night`;
+      document.getElementById('modal-dates-display').textContent = `Check-in: ${searchState.checkin} | Check-out: ${searchState.checkout} (${searchState.nights} Night${searchState.nights > 1 ? 's' : ''}, ${guestsCount} Guests)`;
+
+      const dinnerLabel = document.getElementById('addon-dinner-label');
+      if (dinnerLabel) {
+        dinnerLabel.textContent = `+₹${(850 * guestsCount).toLocaleString('en-IN')} (₹850 × ${guestsCount} guests). Fresh daily fish catch.`;
+      }
+
+      document.getElementById('addon-pickup').checked = false;
+      document.getElementById('addon-dinner').checked = false;
+
+      updateWhatsAppBillCalculation();
+
+      const modal = document.getElementById('whatsapp-booking-modal');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeWhatsAppBookingModal() {
+      const modal = document.getElementById('whatsapp-booking-modal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleSendWhatsAppBooking() {
+      const name = document.getElementById('wa-guest-name').value.trim() || 'Guest';
+      const phone = document.getElementById('wa-guest-phone').value.trim() || 'Not specified';
+      const notes = document.getElementById('wa-guest-notes').value.trim();
+      const bill = calculateCurrentBill();
+
+      let addonsText = '';
+      if (bill.pickupAddon > 0) addonsText += '\n• Kannur Airport Cab Pickup (+₹1,200)';
+      if (bill.dinnerAddon > 0) addonsText += `\n• Malabar Seafood Dinner (${bill.guests} guests, +₹${bill.dinnerAddon.toLocaleString('en-IN')})`;
+      if (!addonsText) addonsText = ' None (Room & B&B Breakfast only)';
+
+      const refCode = `PBS-2026-${Math.floor(100 + Math.random() * 900)}`;
+
+      // Save inquiry to admin reservations store
+      const newInquiry = {
+        ref: refCode,
+        name: name,
+        phone: phone,
+        email: 'via WhatsApp',
+        roomId: bill.room.id,
+        roomName: bill.room.name,
+        dates: `${searchState.checkin} to ${searchState.checkout}`,
+        nights: bill.nights,
+        guests: bill.guests,
+        total: bill.grandTotal,
+        notes: notes || 'WhatsApp Direct Inquiry'
+      };
+
+      siteStore.reservations = siteStore.reservations || [];
+      siteStore.reservations.unshift(newInquiry);
+      saveStore(siteStore);
+
+      const message = 
+`🌊 *RESERVATION INQUIRY - PERCH BY THE SEA*
+--------------------------------------------
+*Booking Ref:* ${refCode}
+*Guest Name:* ${name}
+*Phone / WhatsApp:* ${phone}
+*Selected Room:* ${bill.room.name}
+*Check-in Date:* ${searchState.checkin}
+*Check-out Date:* ${searchState.checkout}
+*Duration:* ${bill.nights} Night(s)
+*Guests:* ${bill.guests} Guest(s)
+--------------------------------------------
+*Selected Add-ons:*${addonsText}
+*Estimated Tariff:* ₹${bill.grandTotal.toLocaleString('en-IN')} (incl. 12% GST)
+*Breakfast:* Complimentary Daily Kerala B&B
+--------------------------------------------
+*Special Requests / Notes:*
+${notes || 'None'}
+--------------------------------------------
+Please confirm availability and share bank / UPI booking details. Thank you!`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const hostWa = siteStore.settings.whatsapp || '919495012345';
+      const whatsappUrl = `https://wa.me/${hostWa}?text=${encodedMessage}`;
+
+      closeWhatsAppBookingModal();
+      showToast('Opening booking request in WhatsApp...');
+
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // --- 10. HOST ADMIN DASHBOARD & GALLERY MANAGER ---
+    function updateAdminBarUI() {
+      const topBar = document.getElementById('admin-top-bar');
+      if (!topBar) return;
+      if (searchState.isAdminLoggedIn) {
+        topBar.classList.remove('hidden');
+      } else {
+        topBar.classList.add('hidden');
+      }
+    }
+
+    function setupImageUploadField(fileId, urlId, previewId) {
+      const fileInput = document.getElementById(fileId);
+      const urlInput = document.getElementById(urlId);
+      const previewImg = document.getElementById(previewId);
+
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              previewImg.src = ev.target.result;
+              urlInput.value = '';
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      if (urlInput) {
+        urlInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (val) previewImg.src = val;
+        });
+      }
+    }
+
+    function renderAdminGalleryList() {
+      const container = document.getElementById('admin-gallery-list');
+      const countEl = document.getElementById('admin-gallery-count');
+      if (!container) return;
+
+      const list = siteStore.gallery || [];
+      if (countEl) countEl.textContent = list.length;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-4 text-center text-xs text-charcoal-muted">No photos in gallery. Click "Reset to Default Real Photos" to restore.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="relative bg-white rounded-xl overflow-hidden border border-sand-300 shadow-sm p-1.5 flex flex-col justify-between group">
+          <div class="h-24 rounded-lg overflow-hidden bg-sand-200 relative">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&q=80'">
+            <span class="absolute top-1 left-1 bg-teal/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">
+              ${item.category}
+            </span>
+          </div>
+          <div class="pt-1.5 px-0.5 flex items-center justify-between gap-1">
+            <p class="text-[11px] font-medium text-charcoal truncate flex-1" title="${item.title}">${item.title}</p>
+            <button 
+              type="button" 
+              class="text-rose-600 hover:text-rose-800 p-1 rounded hover:bg-rose-50 text-[10px] font-bold"
+              onclick="deleteGalleryPhoto(${idx})"
+              title="Delete Photo"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function deleteGalleryPhoto(index) {
+      if (confirm('Are you sure you want to delete this photo from the public gallery?')) {
+        siteStore.gallery.splice(index, 1);
+        saveStore(siteStore);
+        renderAdminGalleryList();
+        renderGallery(searchState.currentGalleryCategory);
+        applySiteDataToDOM();
+        showToast('Photo removed from gallery');
+      }
+    }
+
+    function setupGalleryManager() {
+      const fileInput = document.getElementById('admin-new-gallery-file');
+      const urlInput = document.getElementById('admin-new-gallery-url');
+      const previewImg = document.getElementById('admin-new-gallery-preview');
+      const addBtn = document.getElementById('btn-add-gallery-photo');
+      const resetBtn = document.getElementById('btn-reset-gallery');
+
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              previewImg.src = ev.target.result;
+              urlInput.value = '';
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      if (urlInput) {
+        urlInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          if (val) previewImg.src = val;
+        });
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          const src = previewImg.src;
+          const category = document.getElementById('admin-new-gallery-cat').value;
+          const title = document.getElementById('admin-new-gallery-title').value.trim() || 'Perch by the Sea Kannur';
+
+          if (!src || src.includes('undefined')) {
+            alert('Please choose an image file or provide an image URL.');
+            return;
+          }
+
+          const newPhoto = {
+            id: `photo-custom-${Date.now()}`,
+            src: src,
+            alt: title,
+            category: category,
+            title: title
+          };
+
+          siteStore.gallery = siteStore.gallery || [];
+          siteStore.gallery.unshift(newPhoto);
+          saveStore(siteStore);
+
+          renderAdminGalleryList();
+          renderGallery(searchState.currentGalleryCategory);
+          applySiteDataToDOM();
+
+          // Reset inputs
+          document.getElementById('admin-new-gallery-title').value = '';
+          urlInput.value = '';
+          fileInput.value = '';
+          showToast('New real photo added to public gallery!');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (confirm('Reset gallery to all 59 default verified photos of Perch by the Sea?')) {
+            siteStore.gallery = JSON.parse(JSON.stringify(DEFAULT_GALLERY));
+            saveStore(siteStore);
+            renderAdminGalleryList();
+            renderGallery(searchState.currentGalleryCategory);
+            applySiteDataToDOM();
+            showToast('Gallery restored to default verified photos!');
+          }
+        });
+      }
+    }
+
+    function populateAdminDashboard() {
+      // Primary Images
+      document.getElementById('admin-preview-hero').src = siteStore.media.hero;
+      document.getElementById('admin-preview-story').src = siteStore.media.story;
+      document.getElementById('admin-preview-room-oceanfront').src = siteStore.media.room_oceanfront;
+      document.getElementById('admin-preview-room-seabreeze').src = siteStore.media.room_seabreeze;
+
+      document.getElementById('url-input-hero').value = siteStore.media.hero.startsWith('data:') ? '' : siteStore.media.hero;
+      document.getElementById('url-input-story').value = siteStore.media.story.startsWith('data:') ? '' : siteStore.media.story;
+      document.getElementById('url-input-room-oceanfront').value = siteStore.media.room_oceanfront.startsWith('data:') ? '' : siteStore.media.room_oceanfront;
+      document.getElementById('url-input-room-seabreeze').value = siteStore.media.room_seabreeze.startsWith('data:') ? '' : siteStore.media.room_seabreeze;
+
+      // Gallery List
+      renderAdminGalleryList();
+
+      // Room Tariffs
+      document.getElementById('admin-rate-oceanfront').value = siteStore.rooms.oceanfront.rate;
+      document.getElementById('admin-cap-oceanfront').value = siteStore.rooms.oceanfront.capacity;
+      document.getElementById('admin-badge-oceanfront').value = siteStore.rooms.oceanfront.badge;
+      document.getElementById('admin-desc-oceanfront').value = siteStore.rooms.oceanfront.desc;
+
+      document.getElementById('admin-rate-seabreeze').value = siteStore.rooms.seabreeze.rate;
+      document.getElementById('admin-cap-seabreeze').value = siteStore.rooms.seabreeze.capacity;
+      document.getElementById('admin-badge-seabreeze').value = siteStore.rooms.seabreeze.badge;
+      document.getElementById('admin-desc-seabreeze').value = siteStore.rooms.seabreeze.desc;
+
+      document.getElementById('admin-rate-garden').value = siteStore.rooms.garden.rate;
+      document.getElementById('admin-cap-garden').value = siteStore.rooms.garden.capacity;
+      document.getElementById('admin-badge-garden').value = siteStore.rooms.garden.badge;
+      document.getElementById('admin-desc-garden').value = siteStore.rooms.garden.desc;
+
+      // Blocked dates
+      renderBlockedDateChips();
+
+      // Reservations
+      populateReservationsTable();
+
+      // Host Settings
+      document.getElementById('admin-setting-whatsapp').value = siteStore.settings.whatsapp || '919495012345';
+      document.getElementById('admin-setting-phone').value = siteStore.settings.phone || '+91 94950 12345';
+      document.getElementById('admin-setting-email').value = siteStore.settings.email || 'stay@perchbythesea.com';
+      document.getElementById('admin-setting-password').value = '';
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderBlockedDateChips() {
+      ['oceanfront', 'seabreeze', 'garden'].forEach(roomId => {
+        const container = document.getElementById(`blocked-chips-${roomId}`);
+        if (!container) return;
+
+        container.innerHTML = '';
+        const room = siteStore.rooms[roomId];
+        const dates = (room && room.bookedDates) || [];
+
+        if (dates.length === 0) {
+          container.innerHTML = `<span class="text-[11px] text-charcoal-muted italic">No dates blocked for this room.</span>`;
+          return;
+        }
+
+        dates.forEach(d => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs bg-sand-200 text-charcoal font-medium border border-sand-300';
+          chip.innerHTML = `
+            <span>${d}</span>
+            <button type="button" class="text-charcoal-muted hover:text-rose-600 font-bold ml-1 text-sm focus:outline-none" title="Unblock date">×</button>
+          `;
+          chip.querySelector('button').addEventListener('click', () => {
+            room.bookedDates = room.bookedDates.filter(item => item !== d);
+            saveStore(siteStore);
+            renderBlockedDateChips();
+            calculateStayAndUpdate();
+            renderCalendar();
+            showToast(`Unblocked ${d}`);
+          });
+          container.appendChild(chip);
+        });
+      });
+    }
+
+    function populateReservationsTable() {
+      const tbody = document.getElementById('admin-reservations-tbody');
+      const countBadge = document.getElementById('admin-bookings-count');
+      if (!tbody || !countBadge) return;
+
+      const list = siteStore.reservations || [];
+      countBadge.textContent = list.length;
+      tbody.innerHTML = '';
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="p-6 text-center text-charcoal-muted italic">
+              No booking inquiries recorded yet.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      list.forEach(res => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-sand-50 transition-colors';
+        row.innerHTML = `
+          <td class="p-3 font-mono font-bold text-laterite">${res.ref}</td>
+          <td class="p-3 font-semibold text-charcoal">${res.name}</td>
+          <td class="p-3">${res.roomName}</td>
+          <td class="p-3 whitespace-nowrap">${res.dates} (${res.nights}n)</td>
+          <td class="p-3 font-bold text-teal">₹${res.total.toLocaleString('en-IN')}</td>
+          <td class="p-3 text-[11px]">
+            <div><i data-lucide="phone" class="w-3 h-3 inline mr-1 text-charcoal-muted"></i>${res.phone}</div>
+          </td>
+          <td class="p-3 text-[11px] text-charcoal-muted max-w-xs truncate" title="${res.notes}">${res.notes}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-20');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-20');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3500);
+    }
+
+    // --- 11. EVENT LISTENERS INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Dates
+      initializeDefaultDates();
+
+      // Apply Data & Initial Calculations
+      applySiteDataToDOM();
+      calculateStayAndUpdate();
+      renderCalendar();
+      renderGallery('all');
+      setupGalleryManager();
+      updateAdminBarUI();
+
+      // Lucide icons
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          hamIcon.classList.toggle('hidden');
+          closeIcon.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            hamIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          });
+        });
+      }
+
+      // Search Form Submit
+      const searchForm = document.getElementById('hero-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          calculateStayAndUpdate();
+          renderCalendar();
+          const roomsSection = document.getElementById('rooms');
+          if (roomsSection) {
+            roomsSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      // Search Inputs Change
+      ['search-checkin', 'search-checkout', 'search-guests'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', () => {
+            calculateStayAndUpdate();
+            renderCalendar();
+          });
+        }
+      });
+
+      // Calendar Navigation
+      document.getElementById('cal-prev-month').addEventListener('click', () => {
+        searchState.calendarMonth--;
+        if (searchState.calendarMonth < 0) {
+          searchState.calendarMonth = 11;
+          searchState.calendarYear--;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById('cal-next-month').addEventListener('click', () => {
+        searchState.calendarMonth++;
+        if (searchState.calendarMonth > 11) {
+          searchState.calendarMonth = 0;
+          searchState.calendarYear++;
+        }
+        renderCalendar();
+      });
+
+      // Calendar Room Switcher Tabs
+      document.querySelectorAll('.cal-room-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.cal-room-tab').forEach(t => {
+            t.className = 'cal-room-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-sand-100 text-charcoal hover:bg-sand-200';
+          });
+          tab.className = 'cal-room-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-teal text-white shadow-sm';
+          searchState.calendarRoomId = tab.dataset.roomId;
+          renderCalendar();
+        });
+      });
+
+      // Gallery Tabs
+      document.querySelectorAll('.gallery-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterGallery(tab.dataset.category);
+        });
+      });
+
+      // Lightbox Controls
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('prevLightboxBtn').addEventListener('click', prevLightbox);
+      document.getElementById('nextLightboxBtn').addEventListener('click', nextLightbox);
+
+      // Keyboard Navigation
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('lightboxModal');
+        if (!modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') prevLightbox();
+          if (e.key === 'ArrowRight') nextLightbox();
+        }
+      });
+
+      // Room Card WhatsApp CTA Buttons
+      document.querySelectorAll('.btn-room-whatsapp').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openWhatsAppBookingModal(btn.dataset.room);
+        });
+      });
+
+      // WhatsApp Booking Modal Controls
+      document.getElementById('close-wa-modal-btn').addEventListener('click', closeWhatsAppBookingModal);
+      document.getElementById('addon-pickup').addEventListener('change', updateWhatsAppBillCalculation);
+      document.getElementById('addon-dinner').addEventListener('change', updateWhatsAppBillCalculation);
+      document.getElementById('btn-send-whatsapp-booking').addEventListener('click', handleSendWhatsAppBooking);
+
+      // Admin Authentication & Modal Controls
+      const loginModal = document.getElementById('admin-login-modal');
+      const dashModal = document.getElementById('admin-dashboard-modal');
+      const loginForm = document.getElementById('admin-login-form');
+      const loginError = document.getElementById('admin-login-error');
+
+      const openAdmin = () => {
+        if (searchState.isAdminLoggedIn) {
+          populateAdminDashboard();
+          dashModal.classList.remove('hidden');
+        } else {
+          loginError.classList.add('hidden');
+          loginModal.classList.remove('hidden');
+        }
+      };
+
+      const footerAdminBtn = document.getElementById('footer-admin-btn');
+      if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdmin);
+
+      const privacyModal = document.getElementById('privacy-policy-modal');
+      const footerPrivacyBtn = document.getElementById('footer-privacy-btn');
+      const closePrivacyBtn = document.getElementById('close-privacy-policy-btn');
+      if (footerPrivacyBtn && privacyModal) {
+        footerPrivacyBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          privacyModal.classList.remove('hidden');
+          privacyModal.scrollTop = 0;
+        });
+      }
+      if (closePrivacyBtn && privacyModal) {
+        closePrivacyBtn.addEventListener('click', () => {
+          privacyModal.classList.add('hidden');
+        });
+      }
+      document.getElementById('bar-open-admin-btn').addEventListener('click', () => {
+        populateAdminDashboard();
+        dashModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-admin-login-btn').addEventListener('click', () => {
+        loginModal.classList.add('hidden');
+      });
+
+      document.getElementById('close-admin-dash-btn').addEventListener('click', () => {
+        dashModal.classList.add('hidden');
+      });
+
+      const handleLogout = () => {
+        searchState.isAdminLoggedIn = false;
+        sessionStorage.removeItem('perch_is_admin');
+        updateAdminBarUI();
+        dashModal.classList.add('hidden');
+        showToast('Logged out of Admin Portal');
+      };
+
+      document.getElementById('bar-admin-logout-btn').addEventListener('click', handleLogout);
+      document.getElementById('admin-logout-btn').addEventListener('click', handleLogout);
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('admin-username-input').value.trim();
+        const p = document.getElementById('admin-password-input').value;
+
+        const creds = siteStore.credentials || { username: 'admin', password: 'perch2026' };
+        if (u === creds.username && p === creds.password) {
+          searchState.isAdminLoggedIn = true;
+          sessionStorage.setItem('perch_is_admin', 'true');
+          loginModal.classList.add('hidden');
+          updateAdminBarUI();
+          populateAdminDashboard();
+          dashModal.classList.remove('hidden');
+          showToast('Welcome back, Host!');
+        } else {
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      // Admin Tabs Switcher
+      const tabBtns = document.querySelectorAll('.admin-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => {
+            b.classList.remove('border-teal', 'text-teal');
+            b.classList.add('border-transparent', 'text-charcoal-muted');
+          });
+          btn.classList.add('border-teal', 'text-teal');
+          btn.classList.remove('border-transparent', 'text-charcoal-muted');
+
+          const targetTab = btn.dataset.tab;
+          document.querySelectorAll('.admin-tab-content').forEach(content => {
+            content.classList.add('hidden');
+          });
+          document.getElementById(`tab-${targetTab}`).classList.remove('hidden');
+        });
+      });
+
+      // Admin Media Upload Setup
+      setupImageUploadField('file-upload-hero', 'url-input-hero', 'admin-preview-hero');
+      setupImageUploadField('file-upload-story', 'url-input-story', 'admin-preview-story');
+      setupImageUploadField('file-upload-room-oceanfront', 'url-input-room-oceanfront', 'admin-preview-room-oceanfront');
+      setupImageUploadField('file-upload-room-seabreeze', 'url-input-room-seabreeze', 'admin-preview-room-seabreeze');
+
+      document.getElementById('btn-save-media').addEventListener('click', () => {
+        siteStore.media.hero = document.getElementById('admin-preview-hero').src;
+        siteStore.media.story = document.getElementById('admin-preview-story').src;
+        siteStore.media.room_oceanfront = document.getElementById('admin-preview-room-oceanfront').src;
+        siteStore.media.room_seabreeze = document.getElementById('admin-preview-room-seabreeze').src;
+
+        saveStore(siteStore);
+        applySiteDataToDOM();
+        showToast('Primary photos saved successfully!');
+      });
+
+      // Admin Tariffs Save
+      document.getElementById('btn-save-tariffs').addEventListener('click', () => {
+        siteStore.rooms.oceanfront.rate = parseInt(document.getElementById('admin-rate-oceanfront').value, 10) || 4500;
+        siteStore.rooms.oceanfront.capacity = parseInt(document.getElementById('admin-cap-oceanfront').value, 10) || 2;
+        siteStore.rooms.oceanfront.badge = document.getElementById('admin-badge-oceanfront').value;
+        siteStore.rooms.oceanfront.desc = document.getElementById('admin-desc-oceanfront').value;
+
+        siteStore.rooms.seabreeze.rate = parseInt(document.getElementById('admin-rate-seabreeze').value, 10) || 5200;
+        siteStore.rooms.seabreeze.capacity = parseInt(document.getElementById('admin-cap-seabreeze').value, 10) || 2;
+        siteStore.rooms.seabreeze.badge = document.getElementById('admin-badge-seabreeze').value;
+        siteStore.rooms.seabreeze.desc = document.getElementById('admin-desc-seabreeze').value;
+
+        siteStore.rooms.garden.rate = parseInt(document.getElementById('admin-rate-garden').value, 10) || 3800;
+        siteStore.rooms.garden.capacity = parseInt(document.getElementById('admin-cap-garden').value, 10) || 2;
+        siteStore.rooms.garden.badge = document.getElementById('admin-badge-garden').value;
+        siteStore.rooms.garden.desc = document.getElementById('admin-desc-garden').value;
+
+        saveStore(siteStore);
+        applySiteDataToDOM();
+        calculateStayAndUpdate();
+        showToast('Room rates & information saved!');
+      });
+
+      // Admin Date Blocker
+      document.getElementById('btn-add-blocked-date').addEventListener('click', () => {
+        const roomId = document.getElementById('block-room-select').value;
+        const dateVal = document.getElementById('block-date-input').value;
+
+        if (!dateVal) {
+          alert('Please pick a date to block.');
+          return;
+        }
+
+        const room = siteStore.rooms[roomId];
+        if (room) {
+          room.bookedDates = room.bookedDates || [];
+          if (!room.bookedDates.includes(dateVal)) {
+            room.bookedDates.push(dateVal);
+            saveStore(siteStore);
+            renderBlockedDateChips();
+            calculateStayAndUpdate();
+            renderCalendar();
+            showToast(`Blocked ${dateVal} for ${room.name}`);
+          } else {
+            alert('Date is already blocked.');
+          }
+        }
+      });
+
+      // Admin Clear Inquiries
+      document.getElementById('btn-clear-reservations').addEventListener('click', () => {
+        if (confirm('Clear all recorded WhatsApp booking inquiries?')) {
+          siteStore.reservations = [];
+          saveStore(siteStore);
+          populateReservationsTable();
+          showToast('Inquiry log cleared');
+        }
+      });
+
+      // Admin Settings Save
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        const wa = document.getElementById('admin-setting-whatsapp').value.trim();
+        const phone = document.getElementById('admin-setting-phone').value.trim();
+        const email = document.getElementById('admin-setting-email').value.trim();
+        const pw = document.getElementById('admin-setting-password').value.trim();
+
+        if (wa) siteStore.settings.whatsapp = wa.replace(/[^0-9]/g, '');
+        if (phone) siteStore.settings.phone = phone;
+        if (email) siteStore.settings.email = email;
+        if (pw) siteStore.credentials.password = pw;
+
+        saveStore(siteStore);
+        applySiteDataToDOM();
+        showToast('Host settings saved successfully!');
+      });
+
+      // Admin Factory Reset
+      document.getElementById('btn-factory-reset').addEventListener('click', () => {
+        if (confirm('Reset entire homestay website to initial factory state? All customized media and rates will be reset.')) {
+          localStorage.removeItem(STORE_KEY);
+          siteStore = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+          applySiteDataToDOM();
+          calculateStayAndUpdate();
+          renderCalendar();
+          renderGallery('all');
+          populateAdminDashboard();
+          showToast('Reset to default configuration complete!');
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
