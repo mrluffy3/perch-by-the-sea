@@ -40,10 +40,10 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
 
       {/* Floating Availability Search Bar */}
       <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12 w-full">
-        <div className="bg-white/95 backdrop-blur-lg rounded-3xl p-5 sm:p-7 shadow-2xl border border-white/40 text-charcoal">
+        <div className="bg-white/95 backdrop-blur-lg rounded-3xl p-4 sm:p-7 shadow-2xl border border-white/40 text-charcoal overflow-hidden">
           <form onSubmit={onSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             {/* Check-in Date */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="search-checkin" className="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-teal" /> Check-in Date
               </label>
@@ -53,13 +53,13 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
                 name="checkin"
                 value={searchState.checkin}
                 onChange={onSearchChange}
-                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
+                className="w-full min-w-0 max-w-full appearance-none px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
                 required
               />
             </div>
 
             {/* Check-out Date */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="search-checkout" className="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-teal" /> Check-out Date
               </label>
@@ -69,13 +69,13 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
                 name="checkout"
                 value={searchState.checkout}
                 onChange={onSearchChange}
-                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
+                className="w-full min-w-0 max-w-full appearance-none px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
                 required
               />
             </div>
 
             {/* Guests Count */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="search-guests" className="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5 text-teal" /> Guests
               </label>
@@ -84,7 +84,7 @@ export default function Hero({ siteStore, searchState, onSearchChange, onSearchS
                 name="guests"
                 value={searchState.guests}
                 onChange={onSearchChange}
-                className="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
+                className="w-full min-w-0 max-w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
               >
                 <option value="1">1 Guest</option>
                 <option value="2">2 Guests (Double)</option>

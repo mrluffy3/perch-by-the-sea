@@ -11,6 +11,14 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 .font-serif {
   font-family: 'Playfair Display', Georgia, serif;
 }

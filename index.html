@@ -63,10 +63,21 @@
 
   <!-- Custom Styles -->
   <style>
+    html,
     body {
       background-color: #FAF7F2;
       color: #2C2C2C;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     
     .font-serif {
@@ -221,7 +232,7 @@
   </header>
 
   <!-- ================= HERO SECTION ================= -->
-  <section class="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-teal-900 text-white">
+  <section class="relative min-h-[85vh] sm:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-teal-900 text-white">
     <!-- Atmospheric Background Image with Gradient Overlay -->
     <div class="absolute inset-0 z-0">
       <img 
@@ -237,7 +248,7 @@
     </div>
 
     <!-- Hero Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-8 my-auto text-center">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-24 pb-6 sm:pb-8 my-auto text-center">
       
       <!-- Verified Rating Badge -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-sand-100 text-xs sm:text-sm font-medium mb-6 shadow-sm">
@@ -247,56 +258,56 @@
       </div>
 
       <!-- Main Headline -->
-      <h1 id="hero-headline-text" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-sand-50 max-w-4xl mx-auto leading-[1.12]">
+      <h1 id="hero-headline-text" class="font-serif text-3xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-sand-50 max-w-4xl mx-auto leading-[1.12]">
         Wake up to the rhythm of the Arabian Sea
       </h1>
 
       <!-- Subtitle -->
-      <p id="hero-subtitle-text" class="mt-5 text-base sm:text-xl text-sand-200 font-light max-w-2xl mx-auto leading-relaxed">
+      <p id="hero-subtitle-text" class="mt-4 sm:mt-5 text-sm sm:text-xl text-sand-200 font-light max-w-2xl mx-auto leading-relaxed">
         An intimate beachfront homestay & authentic Malabar bed-and-breakfast in Adikadalayi, Kannur. Step directly from your verandah onto serene golden sands.
       </p>
 
     </div>
 
     <!-- Floating Live Availability Search Bar -->
-    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
-      <div class="bg-white/95 backdrop-blur-lg rounded-3xl p-5 sm:p-7 shadow-2xl border border-white/40 text-charcoal">
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12 w-full">
+      <div class="bg-white/95 backdrop-blur-lg rounded-3xl p-4 sm:p-7 shadow-2xl border border-white/40 text-charcoal overflow-hidden">
         <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
           
           <!-- Check-in Date -->
-          <div>
+          <div class="min-w-0">
             <label for="search-checkin" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
               <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal"></i> Check-in Date
             </label>
             <input 
               type="date" 
               id="search-checkin" 
-              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer"
+              class="w-full min-w-0 max-w-full appearance-none px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
               required
             >
           </div>
 
           <!-- Check-out Date -->
-          <div>
+          <div class="min-w-0">
             <label for="search-checkout" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
               <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal"></i> Check-out Date
             </label>
             <input 
               type="date" 
               id="search-checkout" 
-              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer"
+              class="w-full min-w-0 max-w-full appearance-none px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
               required
             >
           </div>
 
           <!-- Guests Count -->
-          <div>
+          <div class="min-w-0">
             <label for="search-guests" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5 flex items-center gap-1.5">
               <i data-lucide="users" class="w-3.5 h-3.5 text-teal"></i> Guests
             </label>
             <select 
               id="search-guests" 
-              class="w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer"
+              class="w-full min-w-0 max-w-full px-3.5 py-3 rounded-xl border border-sand-300 bg-sand-50 text-base sm:text-sm font-semibold text-charcoal focus:ring-2 focus:ring-teal focus:border-teal outline-none transition-all cursor-pointer min-h-[44px]"
             >
               <option value="1">1 Guest</option>
               <option value="2" selected>2 Guests (Double)</option>
@@ -327,7 +338,7 @@
           <div class="flex items-center gap-4 text-[11px] sm:text-xs">
             <span class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Direct Beachfront</span>
             <span class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Free Kerala Breakfast</span>
-            <span class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Best Price Guarantee</span>
+            <span class="hidden sm:flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Best Price Guarantee</span>
           </div>
         </div>
 
